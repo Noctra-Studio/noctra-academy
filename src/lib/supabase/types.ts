@@ -24,6 +24,7 @@ export interface Database {
           professional_role: string | null
           known_tech: string[] | null
           learning_objectives: string[] | null
+          rank_theme: 'greek' | 'latin' | 'persian' | 'egyptian' | 'roman' | null
           created_at: string
           updated_at: string
         }
@@ -41,6 +42,7 @@ export interface Database {
           professional_role?: string | null
           known_tech?: string[] | null
           learning_objectives?: string[] | null
+          rank_theme?: 'greek' | 'latin' | 'persian' | 'egyptian' | 'roman' | null
           created_at?: string
           updated_at?: string
         }
@@ -58,6 +60,7 @@ export interface Database {
           professional_role?: string | null
           known_tech?: string[] | null
           learning_objectives?: string[] | null
+          rank_theme?: 'greek' | 'latin' | 'persian' | 'egyptian' | 'roman' | null
           created_at?: string
           updated_at?: string
         }

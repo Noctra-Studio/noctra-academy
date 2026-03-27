@@ -37,23 +37,49 @@
       "title": "Panel"
     },
     "banner": {
-      "greeting": "¡Hola de nuevo, {name}! 👋",
+      "greeting": "¡Hola de nuevo, {name}!",
       "streak": "Racha: {count} días",
       "rank": {
-        "beginner": "Rango: Novato",
-        "intermediate": "Rango: Intermedio",
-        "advanced": "Rango: Experto"
+        "beginner": "Novato",
+        "intermediate": "Intermedio",
+        "advanced": "Experto"
       },
-      "motivation": "Estás a punto de completar tu primer proyecto del path. Hoy es un buen día para dominar los layouts flexibles."
+      "motivation": "Tu tablero ya está listo para empujarte en {path}. Aquí ves qué estudiar, qué entregar y cómo subir tu score sin perder tiempo.",
+      "focusLabel": "Siguiente enfoque",
+      "focusHint": "Abre este bloque y conviértelo en progreso real hoy.",
+      "lastTopicLabel": "Último tema visto",
+      "lastTopicHint": "Retoma el contexto exacto donde te quedaste.",
+      "cadenceLabel": "Ritmo de estudio",
+      "cadenceValue": "{count} h por semana",
+      "cadenceHint": "Tu planificación parte de este ritmo actual.",
+      "scoreLabel": "Noctra score",
+      "nextMilestone": "Siguiente milestone",
+      "levelBadge": "Nivel {count}",
+      "averageLabel": "Promedio de evaluaciones",
+      "averageHint": "Mantén este ritmo para subir de rango más rápido.",
+      "averageEmpty": "Tus calificaciones aparecerán aquí cuando habilitemos exámenes en el panel.",
+      "streakLabel": "Consistencia",
+      "streakValue": "{count, plural, one {# día activo} other {# días activos}}",
+      "streakHint": "Cada sesión cuenta para sostener tu momentum."
     },
     "stats": {
       "completedTopics": "Temas completados",
+      "completedTopicsHint": "Lecciones cerradas con evidencia dentro de tus rutas.",
       "hoursLearned": "Horas aprendidas",
-      "activeDays": "Días activo",
-      "pathsStarted": "Rutas iniciadas",
+      "hoursLearnedHint": "Tiempo acumulado de estudio y sesiones activas.",
       "currentStreak": "Racha actual",
-      "globalRank": "Ranking global",
-      "days": "{count, plural, one {# día} other {# días}}"
+      "currentStreakHint": "Tu secuencia más reciente sin romper el hábito.",
+      "activePaths": "Rutas activas",
+      "activePathsHint": "Especialidades donde ya tienes movimiento real.",
+      "weeklyCommitment": "Compromiso semanal",
+      "weeklyCommitmentValue": "{count}h",
+      "weeklyCommitmentHint": "Base de cálculo para tus metas y deadlines.",
+      "assessmentAverage": "Promedio",
+      "assessmentAverageHint": "Refleja tu dominio promedio en evaluaciones.",
+      "assessmentAveragePending": "Aún no hay exámenes registrados en esta cuenta.",
+      "assessmentAverageEmpty": "--",
+      "days": "{count, plural, one {# día} other {# días}}",
+      "daysCompact": "{count}d"
     },
     "progress": {
       "title": "Tu progreso",
@@ -63,14 +89,20 @@
       "completed": "Completado",
       "topicsCount": "{completed} de {total} temas",
       "continueButton": "Continuar",
+      "reviewButton": "Revisar ruta",
       "startButton": "Comenzar",
       "resumeButton": "Continuar aprendiendo",
+      "nextTopic": "Siguiente hito",
+      "pathCompletedLabel": "Ruta completada. Puedes revisar lo aprendido o abrir una nueva especialidad.",
       "exploreMore": "¿Aún no has decidido por dónde empezar?",
       "exploreSubtitle": "Elige una de las rutas recomendadas abajo para comenzar."
     },
     "recentActivity": {
+      "eyebrow": "Timeline",
       "title": "Actividad reciente",
       "empty": "Aún no has completado ningún tema. ¡Empieza hoy!",
+      "emptyHint": "Cada tema terminado, sesión y checkpoint aprobado aparecerá aquí.",
+      "completedBadge": "Completado",
       "completedTopic": "Completaste: {topicTitle}",
       "timeAgo": {
         "justNow": "Hace un momento",
@@ -96,6 +128,216 @@
         "title": "English for Devs",
         "subtitle": "Vocabulario → Reading → Speaking"
       }
+    },
+    "pathSelector": {
+      "routeLabel": "Ruta",
+      "weeks": "{count} semanas",
+      "modules": "{count, plural, one {# módulo} other {# módulos}}",
+      "cta": "Abrir ruta"
+    },
+    "sidebar": {
+      "sections": {
+        "study": "Workspace",
+        "account": "Cuenta",
+        "quickAccess": "Accesos rápidos",
+        "accountTools": "Herramientas de cuenta"
+      },
+      "links": {
+        "dashboard": "Vista general",
+        "dashboardHint": "Tu tablero principal",
+        "practice": "Práctica",
+        "practiceHint": "Retos y siguiente acción",
+        "progress": "Progreso",
+        "progressHint": "Rutas, score y avance",
+        "goals": "Metas",
+        "goalsHint": "Objetivos semanales",
+        "deadlines": "Deadlines",
+        "deadlinesHint": "Fechas y checkpoints",
+        "paths": "Rutas",
+        "pathsHint": "Explorar especialidades",
+        "account": "Cuenta",
+        "profile": "Editar perfil",
+        "profileHint": "Rol, avatar y stack",
+        "password": "Cambiar contraseña",
+        "passwordHint": "Seguridad de acceso",
+        "twoFactor": "Activar 2FA",
+        "twoFactorHint": "Protección adicional",
+        "rankTheme": "Estilo de niveles",
+        "rankThemeHint": "Mitología y cultura del rango"
+      },
+      "studentCard": {
+        "title": "Cockpit del alumno",
+        "rankLevel": "Nivel {count}",
+        "completed": "Temas cerrados",
+        "momentum": "Mantén al menos una sesión esta semana para no perder ritmo."
+      },
+      "accountCard": {
+        "title": "Cuenta",
+        "subtitle": "Perfil y seguridad visibles",
+        "description": "Deja tus datos, acceso y protección a un clic de distancia."
+      },
+      "utility": {
+        "eyebrow": "Continuar ahora",
+        "continueLabel": "Siguiente bloque",
+        "continueCta": "Seguir estudiando",
+        "weeklyTarget": "Meta semanal",
+        "weeklyTargetValue": "{count, plural, one {# tema} other {# temas}}",
+        "deadline": "Próximo checkpoint",
+        "remaining": "Pendientes",
+        "remainingValue": "{count, plural, one {# tema} other {# temas}}",
+        "practiceShortcut": "Ir a práctica",
+        "deadlinesShortcut": "Ver fechas",
+        "cadence": "Planeado con un ritmo actual de {count} horas por semana."
+      },
+      "mobile": {
+        "open": "Abrir menú",
+        "close": "Cerrar menú"
+      }
+    },
+    "rankTheme": {
+      "title": "Estilo de niveles",
+      "subtitle": "Cada 500 XP subes de nivel. Elige la tradición que define los nombres de tus rangos para que tu progresión se sienta más Noctra y más tuya.",
+      "fieldLabel": "Temática del rango",
+      "preview": "Preview",
+      "currentScore": "Score actual: {score} XP",
+      "nextRank": "Siguiente rango",
+      "nextRankHint": "Te faltan {count} XP para desbloquearlo.",
+      "save": "Guardar estilo",
+      "saving": "Guardando...",
+      "saved": "Estilo de niveles actualizado.",
+      "options": {
+        "greek": "Mitología griega",
+        "latin": "Latín",
+        "persian": "Tradición persa",
+        "egyptian": "Mitología egipcia",
+        "roman": "Mitología romana"
+      },
+      "errors": {
+        "generic": "No pudimos guardar el estilo. Intenta de nuevo."
+      }
+    },
+    "topbar": {
+      "eyebrow": "Noctra Academy",
+      "openNavigation": "Abrir navegación",
+      "openUserMenu": "Abrir menú de usuario",
+      "levelLabel": "Nivel {count}",
+      "scoreLabel": "Noctra score",
+      "nextRank": "Siguiente rango",
+      "profileEyebrow": "Cuenta",
+      "profileModalTitle": "Editar perfil",
+      "profileModalDescription": "Actualiza tu nombre visible, tu rol y tu avatar sin salir del flujo principal de estudio.",
+      "securityEyebrow": "Seguridad",
+      "securityModalTitle": "Seguridad y preferencias",
+      "securityModalDescription": "Gestiona contraseña, 2FA y la temática de rangos desde un espacio dedicado sin ensuciar el dashboard.",
+      "menu": {
+        "profile": "Editar perfil",
+        "security": "Seguridad"
+      }
+    },
+    "accountActions": {
+      "profile": {
+        "title": "Editar perfil",
+        "description": "Actualiza tu nombre visible, rol profesional y avatar desde aquí.",
+        "status": "Perfil",
+        "action": "Editar",
+        "dialogTitle": "Editar perfil",
+        "dialogDescription": "Estos datos ayudan a personalizar mejor tu experiencia dentro de Noctra Academy.",
+        "nameLabel": "Nombre completo",
+        "roleLabel": "Rol profesional",
+        "avatarLabel": "URL del avatar",
+        "save": "Guardar perfil",
+        "saved": "Perfil actualizado."
+      },
+      "password": {
+        "title": "Cambiar contraseña",
+        "description": "Rota tu contraseña sin salir del dashboard para mantener tu acceso seguro.",
+        "status": "Seguridad",
+        "action": "Cambiar",
+        "dialogTitle": "Cambiar contraseña",
+        "dialogDescription": "Usa una contraseña nueva de al menos 8 caracteres.",
+        "newPasswordLabel": "Nueva contraseña",
+        "confirmPasswordLabel": "Confirmar contraseña",
+        "save": "Actualizar contraseña",
+        "saved": "Contraseña actualizada.",
+        "minLength": "La contraseña debe tener al menos 8 caracteres.",
+        "mismatch": "Las contraseñas no coinciden."
+      },
+      "mfa": {
+        "title": "Activar 2FA",
+        "description": "Configura una app autenticadora para proteger tu cuenta con una segunda capa.",
+        "status": "Protección",
+        "enabled": "Activo",
+        "disabled": "Inactivo",
+        "action": "Configurar",
+        "activeAction": "Ver estado",
+        "dialogTitle": "Autenticación de dos factores",
+        "dialogDescription": "Escanea el QR con tu app autenticadora y verifica el código para activar 2FA.",
+        "start": "Generar QR",
+        "scanReady": "Escanea el QR y confirma el código de 6 dígitos.",
+        "secretLabel": "Clave manual",
+        "codeLabel": "Código de verificación",
+        "codeRequired": "Ingresa el código de tu app autenticadora.",
+        "verify": "Verificar 2FA",
+        "verified": "2FA activado correctamente.",
+        "enabledDescription": "Tu cuenta ya tiene una capa adicional de protección activa."
+      },
+      "errors": {
+        "generic": "No pudimos guardar este cambio. Intenta de nuevo."
+      }
+    },
+    "overview": {
+      "lastTopicFallback": "Aún no has terminado tu primer tema",
+      "nextTopicFallback": "Elige una ruta para comenzar hoy",
+      "practiceEyebrow": "Práctica",
+      "practiceTitle": "Qué sigue en tu path",
+      "practiceSubtitle": "Tu siguiente empuje está en {path}. Toma teoría, resuelve práctica y evita perder contexto.",
+      "goToPath": "Abrir ruta",
+      "theoryChallengeLabel": "Challenge teórico",
+      "challengeFallback": "Explora el siguiente tema",
+      "theoryChallengeHint": "Refuerza el concepto antes de pasar al ejercicio práctico.",
+      "focusTag": "Fase activa",
+      "practiceChallengeLabel": "Challenge práctico",
+      "practiceChallengeTitle": "Reto aplicado",
+      "practiceChallengeFallback": "Tu siguiente mini proyecto aparecerá aquí en cuanto avances una lección.",
+      "pathChip": "Ruta: {path}",
+      "cadenceChip": "{count} h por semana",
+      "goalsEyebrow": "Metas",
+      "goalsTitle": "Objetivos que sí mueven tu semana",
+      "goalWeeklyTarget": "Meta semanal",
+      "goalWeeklyTargetHint": "Bloques sugeridos para mantener ritmo sin saturarte.",
+      "goalXp": "XP al siguiente hito",
+      "goalXpHint": "Lo que falta para desbloquear el siguiente milestone de score.",
+      "goalProgress": "Avance global",
+      "goalProgressHint": "Tu dominio acumulado dentro de Noctra Academy.",
+      "progressTitle": "Rutas en movimiento",
+      "pathsEyebrow": "Rutas",
+      "pathsTitle": "Explora o cambia de especialidad",
+      "pathsSubtitle": "Mantén tu ruta principal cerca, pero abre nuevas especialidades cuando quieras practicar en paralelo.",
+      "deadlinesEyebrow": "Deadlines",
+      "deadlinesTitle": "Fechas que debes tener a la mano",
+      "deadlineSprintReview": "Próxima revisión",
+      "deadlineSprintReviewHint": "Buen momento para revisar notas, cerrar pendientes y planear la siguiente sesión.",
+      "deadlinePhase": "Cierre estimado de fase",
+      "deadlinePhaseHint": "Si mantienes tu ritmo actual, cerrarás {phase} en esa fecha.",
+      "deadlineGraduation": "Meta de ruta",
+      "deadlineGraduationHint": "Estimación para completar {path} si sostienes el ritmo actual.",
+      "accountEyebrow": "Cuenta",
+      "accountTitle": "Perfil y seguridad",
+      "accountSubtitle": "Tu aprendizaje también depende de que tu cuenta esté lista, clara y protegida.",
+      "accountProfileTitle": "Editar perfil",
+      "accountReady": "Listo",
+      "accountNeedsAttention": "Atención",
+      "accountProfileReadyHint": "Tu perfil ya comunica quién eres y qué estás construyendo.",
+      "accountProfileHint": "Completa tu rol, tecnologías y avatar para personalizar mejor el dashboard.",
+      "accountRoleMissing": "Rol pendiente",
+      "accountAvatarReady": "Avatar configurado",
+      "accountAvatarMissing": "Avatar pendiente",
+      "accountPasswordTitle": "Cambiar contraseña",
+      "accountSoon": "Próximamente",
+      "accountPasswordHint": "Agrega una acción dedicada para rotar contraseña sin salir del panel.",
+      "account2faTitle": "Activar 2FA",
+      "accountRecommended": "Recomendado",
+      "account2faHint": "Añade verificación en dos pasos para proteger acceso, progreso y notas."
     }
   },
   "learn": {

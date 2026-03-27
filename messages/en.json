@@ -37,23 +37,49 @@
       "title": "Dashboard"
     },
     "banner": {
-      "greeting": "Welcome back, {name}! 👋",
+      "greeting": "Welcome back, {name}!",
       "streak": "Streak: {count} days",
       "rank": {
-        "beginner": "Rank: Novice",
-        "intermediate": "Rank: Intermediate",
-        "advanced": "Rank: Expert"
+        "beginner": "Novice",
+        "intermediate": "Intermediate",
+        "advanced": "Expert"
       },
-      "motivation": "You're close to completing your first project. Today is a great day to master flex layouts."
+      "motivation": "Your board is ready to push you through {path}. This is where you see what to study, what to ship and how to grow your score without losing context.",
+      "focusLabel": "Next focus",
+      "focusHint": "Open this block and turn it into real progress today.",
+      "lastTopicLabel": "Last topic seen",
+      "lastTopicHint": "Jump back into the exact context you left behind.",
+      "cadenceLabel": "Study cadence",
+      "cadenceValue": "{count}h per week",
+      "cadenceHint": "Your planning is built around this current pace.",
+      "scoreLabel": "Noctra score",
+      "nextMilestone": "Next milestone",
+      "levelBadge": "Level {count}",
+      "averageLabel": "Assessment average",
+      "averageHint": "Keep this pace to rank up faster.",
+      "averageEmpty": "Your grades will appear here once assessments are enabled in the dashboard.",
+      "streakLabel": "Consistency",
+      "streakValue": "{count, plural, one {# active day} other {# active days}}",
+      "streakHint": "Every session helps keep your momentum alive."
     },
     "stats": {
       "completedTopics": "Topics completed",
+      "completedTopicsHint": "Lessons closed with evidence across your routes.",
       "hoursLearned": "Hours learned",
-      "activeDays": "Active days",
-      "pathsStarted": "Paths started",
+      "hoursLearnedHint": "Accumulated time from study and active sessions.",
       "currentStreak": "Current streak",
-      "globalRank": "Global rank",
-      "days": "{count, plural, one {# day} other {# days}}"
+      "currentStreakHint": "Your most recent unbroken learning run.",
+      "activePaths": "Active paths",
+      "activePathsHint": "Specialties where you already have real motion.",
+      "weeklyCommitment": "Weekly commitment",
+      "weeklyCommitmentValue": "{count}h",
+      "weeklyCommitmentHint": "Baseline used for goals and deadlines.",
+      "assessmentAverage": "Average",
+      "assessmentAverageHint": "Reflects your average mastery across assessments.",
+      "assessmentAveragePending": "No assessments have been recorded for this account yet.",
+      "assessmentAverageEmpty": "--",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "daysCompact": "{count}d"
     },
     "progress": {
       "title": "Your progress",
@@ -63,14 +89,20 @@
       "completed": "Completed",
       "topicsCount": "{completed} of {total} topics",
       "continueButton": "Continue",
+      "reviewButton": "Review path",
       "startButton": "Start",
       "resumeButton": "Continue learning",
+      "nextTopic": "Next milestone",
+      "pathCompletedLabel": "Path completed. You can review it or open a new specialty.",
       "exploreMore": "Haven't decided where to start yet?",
       "exploreSubtitle": "Choose one of the recommended paths below to start."
     },
     "recentActivity": {
+      "eyebrow": "Timeline",
       "title": "Recent Activity",
       "empty": "No topics completed yet. Start today!",
+      "emptyHint": "Every finished topic, session and cleared checkpoint will show up here.",
+      "completedBadge": "Completed",
       "completedTopic": "Completed: {topicTitle}",
       "timeAgo": {
         "justNow": "Just now",
@@ -96,6 +128,216 @@
         "title": "English for Devs",
         "subtitle": "Vocabulary → Reading → Speaking"
       }
+    },
+    "pathSelector": {
+      "routeLabel": "Path",
+      "weeks": "{count} weeks",
+      "modules": "{count, plural, one {# module} other {# modules}}",
+      "cta": "Open path"
+    },
+    "sidebar": {
+      "sections": {
+        "study": "Workspace",
+        "account": "Account",
+        "quickAccess": "Quick access",
+        "accountTools": "Account tools"
+      },
+      "links": {
+        "dashboard": "Overview",
+        "dashboardHint": "Your main board",
+        "practice": "Practice",
+        "practiceHint": "Challenges and next action",
+        "progress": "Progress",
+        "progressHint": "Paths, score and momentum",
+        "goals": "Goals",
+        "goalsHint": "Weekly objectives",
+        "deadlines": "Deadlines",
+        "deadlinesHint": "Dates and checkpoints",
+        "paths": "Paths",
+        "pathsHint": "Browse specialties",
+        "account": "Account",
+        "profile": "Edit profile",
+        "profileHint": "Role, avatar and stack",
+        "password": "Change password",
+        "passwordHint": "Access security",
+        "twoFactor": "Enable 2FA",
+        "twoFactorHint": "Extra protection",
+        "rankTheme": "Level style",
+        "rankThemeHint": "Mythology and culture for rank names"
+      },
+      "studentCard": {
+        "title": "Student cockpit",
+        "rankLevel": "Level {count}",
+        "completed": "Topics closed",
+        "momentum": "Keep at least one session this week so your pace stays alive."
+      },
+      "accountCard": {
+        "title": "Account",
+        "subtitle": "Profile and security in view",
+        "description": "Keep your identity, access and protection one click away."
+      },
+      "utility": {
+        "eyebrow": "Continue now",
+        "continueLabel": "Next block",
+        "continueCta": "Keep studying",
+        "weeklyTarget": "Weekly target",
+        "weeklyTargetValue": "{count, plural, one {# topic} other {# topics}}",
+        "deadline": "Next checkpoint",
+        "remaining": "Remaining",
+        "remainingValue": "{count, plural, one {# topic} other {# topics}}",
+        "practiceShortcut": "Go to practice",
+        "deadlinesShortcut": "View dates",
+        "cadence": "Planned around your current pace of {count} hours per week."
+      },
+      "mobile": {
+        "open": "Open menu",
+        "close": "Close menu"
+      }
+    },
+    "rankTheme": {
+      "title": "Level style",
+      "subtitle": "Every 500 XP takes you up one level. Choose the tradition that defines your rank names so progression feels more Noctra and more personal.",
+      "fieldLabel": "Rank theme",
+      "preview": "Preview",
+      "currentScore": "Current score: {score} XP",
+      "nextRank": "Next rank",
+      "nextRankHint": "You need {count} more XP to unlock it.",
+      "save": "Save style",
+      "saving": "Saving...",
+      "saved": "Level style updated.",
+      "options": {
+        "greek": "Greek mythology",
+        "latin": "Latin",
+        "persian": "Persian tradition",
+        "egyptian": "Egyptian mythology",
+        "roman": "Roman mythology"
+      },
+      "errors": {
+        "generic": "We couldn't save the style. Please try again."
+      }
+    },
+    "topbar": {
+      "eyebrow": "Noctra Academy",
+      "openNavigation": "Open navigation",
+      "openUserMenu": "Open user menu",
+      "levelLabel": "Level {count}",
+      "scoreLabel": "Noctra score",
+      "nextRank": "Next rank",
+      "profileEyebrow": "Account",
+      "profileModalTitle": "Edit profile",
+      "profileModalDescription": "Update your visible name, role and avatar without leaving the main learning flow.",
+      "securityEyebrow": "Security",
+      "securityModalTitle": "Security and preferences",
+      "securityModalDescription": "Manage password, 2FA and rank theme from a dedicated space without polluting the dashboard.",
+      "menu": {
+        "profile": "Edit profile",
+        "security": "Security"
+      }
+    },
+    "accountActions": {
+      "profile": {
+        "title": "Edit profile",
+        "description": "Update your visible name, professional role and avatar from here.",
+        "status": "Profile",
+        "action": "Edit",
+        "dialogTitle": "Edit profile",
+        "dialogDescription": "These details help personalize your Noctra Academy experience more accurately.",
+        "nameLabel": "Full name",
+        "roleLabel": "Professional role",
+        "avatarLabel": "Avatar URL",
+        "save": "Save profile",
+        "saved": "Profile updated."
+      },
+      "password": {
+        "title": "Change password",
+        "description": "Rotate your password without leaving the dashboard to keep access secure.",
+        "status": "Security",
+        "action": "Change",
+        "dialogTitle": "Change password",
+        "dialogDescription": "Use a new password with at least 8 characters.",
+        "newPasswordLabel": "New password",
+        "confirmPasswordLabel": "Confirm password",
+        "save": "Update password",
+        "saved": "Password updated.",
+        "minLength": "Password must be at least 8 characters.",
+        "mismatch": "Passwords do not match."
+      },
+      "mfa": {
+        "title": "Enable 2FA",
+        "description": "Set up an authenticator app to protect your account with a second layer.",
+        "status": "Protection",
+        "enabled": "Active",
+        "disabled": "Inactive",
+        "action": "Configure",
+        "activeAction": "View status",
+        "dialogTitle": "Two-factor authentication",
+        "dialogDescription": "Scan the QR with your authenticator app and verify the code to enable 2FA.",
+        "start": "Generate QR",
+        "scanReady": "Scan the QR and confirm the 6-digit code.",
+        "secretLabel": "Manual key",
+        "codeLabel": "Verification code",
+        "codeRequired": "Enter the code from your authenticator app.",
+        "verify": "Verify 2FA",
+        "verified": "2FA enabled successfully.",
+        "enabledDescription": "Your account already has an extra active layer of protection."
+      },
+      "errors": {
+        "generic": "We couldn't save this change. Please try again."
+      }
+    },
+    "overview": {
+      "lastTopicFallback": "You haven't finished your first topic yet",
+      "nextTopicFallback": "Choose a path to start today",
+      "practiceEyebrow": "Practice",
+      "practiceTitle": "What comes next in your path",
+      "practiceSubtitle": "Your next push lives inside {path}. Read the theory, solve the practice and keep your context fresh.",
+      "goToPath": "Open path",
+      "theoryChallengeLabel": "Theory challenge",
+      "challengeFallback": "Explore the next topic",
+      "theoryChallengeHint": "Lock the concept in before you move into the practical exercise.",
+      "focusTag": "Active phase",
+      "practiceChallengeLabel": "Practical challenge",
+      "practiceChallengeTitle": "Applied challenge",
+      "practiceChallengeFallback": "Your next mini-project will appear here as soon as you move one lesson forward.",
+      "pathChip": "Path: {path}",
+      "cadenceChip": "{count}h per week",
+      "goalsEyebrow": "Goals",
+      "goalsTitle": "Objectives that actually move your week",
+      "goalWeeklyTarget": "Weekly target",
+      "goalWeeklyTargetHint": "Suggested blocks to keep momentum without overload.",
+      "goalXp": "XP to next milestone",
+      "goalXpHint": "What remains before you unlock the next score milestone.",
+      "goalProgress": "Global progress",
+      "goalProgressHint": "Your cumulative mastery inside Noctra Academy.",
+      "progressTitle": "Paths in motion",
+      "pathsEyebrow": "Paths",
+      "pathsTitle": "Explore or switch specialty",
+      "pathsSubtitle": "Keep your main path close, but open new specialties whenever you want parallel practice.",
+      "deadlinesEyebrow": "Deadlines",
+      "deadlinesTitle": "Dates worth keeping in view",
+      "deadlineSprintReview": "Next review",
+      "deadlineSprintReviewHint": "Good moment to review notes, close loose ends and plan the next session.",
+      "deadlinePhase": "Estimated phase close",
+      "deadlinePhaseHint": "If you keep your current pace, you'll close {phase} around this date.",
+      "deadlineGraduation": "Path milestone",
+      "deadlineGraduationHint": "Estimated completion for {path} if you maintain your current pace.",
+      "accountEyebrow": "Account",
+      "accountTitle": "Profile and security",
+      "accountSubtitle": "Your learning system also depends on an account that is ready, clear and protected.",
+      "accountProfileTitle": "Edit profile",
+      "accountReady": "Ready",
+      "accountNeedsAttention": "Attention",
+      "accountProfileReadyHint": "Your profile already communicates who you are and what you're building.",
+      "accountProfileHint": "Complete your role, technologies and avatar to personalize the dashboard better.",
+      "accountRoleMissing": "Role missing",
+      "accountAvatarReady": "Avatar configured",
+      "accountAvatarMissing": "Avatar missing",
+      "accountPasswordTitle": "Change password",
+      "accountSoon": "Soon",
+      "accountPasswordHint": "Add a dedicated action to rotate your password without leaving the dashboard.",
+      "account2faTitle": "Enable 2FA",
+      "accountRecommended": "Recommended",
+      "account2faHint": "Add two-step verification to protect access, progress and notes."
     }
   },
   "learn": {

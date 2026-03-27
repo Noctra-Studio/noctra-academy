@@ -49,6 +49,7 @@ export default async function HomePage({
     GraduationCap,
     Globe,
     BrainCircuit,
+    BookOpen,
     Cloud,
     Shield,
     Network,

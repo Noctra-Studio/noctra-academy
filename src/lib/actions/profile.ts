@@ -50,3 +50,101 @@ export async function updateOnboardingProfile({
 
   revalidatePath("/", "layout");
 }
+
+export async function updateRankTheme(rankTheme: "greek" | "latin" | "persian" | "egyptian" | "roman") {
+  const user = await getUser();
+  const supabase = await createClient();
+
+  if (!user) {
+    return { ok: false, error: "Unauthorized" };
+  }
+
+  const payload = {
+    rank_theme: rankTheme,
+    updated_at: new Date().toISOString(),
+  };
+
+  const { data: updatedProfile, error: updateError } = await supabase
+    .from("profiles")
+    .update(payload)
+    .eq("id", user.id)
+    .select("id")
+    .maybeSingle();
+
+  if (updateError) {
+    console.error("Supabase error detail:", JSON.stringify(updateError, null, 2));
+    return { ok: false, error: updateError.message };
+  }
+
+  if (!updatedProfile) {
+    const { error: insertError } = await supabase.from("profiles").insert({
+      id: user.id,
+      email: user.email!,
+      ...payload,
+    });
+
+    if (insertError) {
+      console.error("Supabase error detail:", JSON.stringify(insertError, null, 2));
+      return { ok: false, error: insertError.message };
+    }
+  }
+
+  revalidatePath("/", "layout");
+  revalidatePath("/[locale]/dashboard", "page");
+
+  return { ok: true };
+}
+
+export async function updateProfileSettings({
+  fullName,
+  professionalRole,
+  avatarUrl,
+}: {
+  fullName: string;
+  professionalRole: string;
+  avatarUrl?: string;
+}) {
+  const user = await getUser();
+  const supabase = await createClient();
+
+  if (!user) {
+    return { ok: false, error: "Unauthorized" };
+  }
+
+  const payload = {
+    full_name: fullName.trim() || null,
+    professional_role: professionalRole.trim() || null,
+    avatar_url: avatarUrl?.trim() || null,
+    updated_at: new Date().toISOString(),
+  };
+
+  const { data: updatedProfile, error: updateError } = await supabase
+    .from("profiles")
+    .update(payload)
+    .eq("id", user.id)
+    .select("id")
+    .maybeSingle();
+
+  if (updateError) {
+    console.error("Supabase error detail:", JSON.stringify(updateError, null, 2));
+    return { ok: false, error: updateError.message };
+  }
+
+  if (!updatedProfile) {
+    const { error: insertError } = await supabase.from("profiles").insert({
+      id: user.id,
+      email: user.email!,
+      ...payload,
+    });
+
+    if (insertError) {
+      console.error("Supabase error detail:", JSON.stringify(insertError, null, 2));
+      return { ok: false, error: insertError.message };
+    }
+  }
+
+  revalidatePath("/", "layout");
+  revalidatePath("/[locale]/dashboard", "page");
+
+  return { ok: true };
+}

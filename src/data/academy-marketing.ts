@@ -313,6 +313,13 @@ const es: AcademyMarketingCopy = {
         focus: "LLMs, RAGs y tooling",
       },
       {
+        title: "Ingles para profesionistas IT",
+        status: "Core",
+        description:
+          "Vocabulario tecnico, pull requests, reuniones, documentacion y entrevistas para trabajar con equipos internacionales.",
+        focus: "Comunicacion tecnica global",
+      },
+      {
         title: "Cloud and DevOps",
         status: "Cohort",
         description:
@@ -630,6 +637,13 @@ const en: AcademyMarketingCopy = {
         description:
           "LLMs, embeddings, prompt engineering, evals, RAGs, agents, MCP and responsible delivery.",
         focus: "LLMs, RAGs and tooling",
+      },
+      {
+        title: "English for IT Professionals",
+        status: "Core",
+        description:
+          "Technical vocabulary, pull requests, meetings, documentation and interviews for working with international teams.",
+        focus: "Global technical communication",
       },
       {
         title: "Cloud and DevOps",

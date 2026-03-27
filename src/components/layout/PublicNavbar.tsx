@@ -79,16 +79,18 @@ export default function PublicNavbar({
               : "border border-transparent bg-transparent shadow-none backdrop-blur-none",
           )}
         >
-          <div className="grid h-[82px] grid-cols-[minmax(0,320px)_1fr_minmax(0,420px)] items-center gap-4 px-5 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-start">
+          <div className="flex h-[82px] items-center justify-between gap-4 px-5 sm:px-6 lg:grid lg:grid-cols-[minmax(0,320px)_1fr_minmax(0,420px)] lg:px-8">
+            <div className="min-w-0 flex-1 lg:flex-none">
+              <div className="flex items-center justify-start">
               <Link
                 href="/"
                 locale={locale}
                 aria-label="Noctra Academy home"
-                className="shrink-0 transition-opacity hover:opacity-85"
+                className="inline-flex max-w-full shrink-0 transition-opacity hover:opacity-85"
               >
                 <AcademyBrandLogo />
               </Link>
+              </div>
             </div>
 
             <div className="hidden h-11 items-center justify-center lg:flex">
@@ -102,7 +104,7 @@ export default function PublicNavbar({
               />
             </div>
 
-            <div className="flex items-center justify-end gap-4 sm:gap-5 lg:gap-6">
+            <div className="flex shrink-0 items-center justify-end gap-4 sm:gap-5 lg:gap-6">
               <div className="hidden md:block">
                 <LocaleSwitcher variant="minimal" />
               </div>

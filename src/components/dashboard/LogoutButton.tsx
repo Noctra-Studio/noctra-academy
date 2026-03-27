@@ -5,7 +5,11 @@ import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-export default function LogoutButton() {
+export default function LogoutButton({
+  iconOnly = false,
+}: {
+  iconOnly?: boolean;
+}) {
   const router = useRouter();
   const supabase = createClient();
   const t = useTranslations("nav");
@@ -17,31 +21,16 @@ export default function LogoutButton() {
 
   return (
     <button
+      type="button"
       onClick={handleLogout}
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: "6px",
-        padding: "6px 10px",
-        width: "100%",
-        background: "transparent",
-        border: "none",
-        borderRadius: "6px",
-        color: "var(--text3)",
-        fontSize: "11px",
-        cursor: "pointer",
-        transition: "all .15s",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.background = "var(--bg4)";
-        e.currentTarget.style.color = "var(--text2)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.background = "transparent";
-        e.currentTarget.style.color = "var(--text3)";
-      }}>
-      <LogOut size={14} />
-      <span>{t("logout")}</span>
+      aria-label={t("logout")}
+      title={iconOnly ? t("logout") : undefined}
+      className={[
+        "flex items-center rounded-2xl border border-white/8 bg-white/[0.03] text-sm text-[var(--color-text-2)] transition hover:border-white/14 hover:bg-white/[0.06] hover:text-white",
+        iconOnly ? "h-11 w-11 justify-center" : "w-full justify-center gap-2 px-4 py-3",
+      ].join(" ")}>
+      <LogOut size={16} />
+      {!iconOnly && <span>{t("logout")}</span>}
     </button>
   );
 }
