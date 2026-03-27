@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "siteName": "Noctra Academy",
+    "siteDescription": "Plataforma sin costo y por invitacion para aprender programacion, IA, cloud y mas"
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "learn": "Aprender",
+    "paths": "Rutas",
+    "logout": "Cerrar sesión",
+    "backToDashboard": "Volver al panel",
+    "navigationTitle": "Navegación",
+    "globalProgress": "Progreso global",
+    "compact": "Compactar"
+  },
+  "auth": {
+    "login": {
+      "title": "Bienvenido de vuelta",
+      "subtitle": "Retoma tu ruta privada de aprendizaje",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tu@correo.com",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "••••••••",
+      "submitButton": "Iniciar sesión",
+      "loadingButton": "Verificando...",
+      "noAccount": "No hay registro publico. Si necesitas acceso, contacta a tu instructor o a Noctra Studio.",
+      "errors": {
+        "invalidCredentials": "Correo o contraseña incorrectos",
+        "userNotFound": "No encontramos una cuenta con ese correo",
+        "networkError": "Error de conexión. Intenta de nuevo.",
+        "generic": "Algo salió mal. Intenta de nuevo."
+      }
+    }
+  },
+  "dashboard": {
+    "meta": {
+      "title": "Panel"
+    },
+    "banner": {
+      "greeting": "¡Hola de nuevo, {name}! 👋",
+      "streak": "Racha: {count} días",
+      "rank": {
+        "beginner": "Rango: Novato",
+        "intermediate": "Rango: Intermedio",
+        "advanced": "Rango: Experto"
+      },
+      "motivation": "Estás a punto de completar tu primer proyecto del path. Hoy es un buen día para dominar los layouts flexibles."
+    },
+    "stats": {
+      "completedTopics": "Temas completados",
+      "hoursLearned": "Horas aprendidas",
+      "activeDays": "Días activo",
+      "pathsStarted": "Rutas iniciadas",
+      "currentStreak": "Racha actual",
+      "globalRank": "Ranking global",
+      "days": "{count, plural, one {# día} other {# días}}"
+    },
+    "progress": {
+      "title": "Tu progreso",
+      "activePaths": "{count} activos",
+      "notStarted": "Sin iniciar",
+      "inProgress": "En progreso",
+      "completed": "Completado",
+      "topicsCount": "{completed} de {total} temas",
+      "continueButton": "Continuar",
+      "startButton": "Comenzar",
+      "resumeButton": "Continuar aprendiendo",
+      "exploreMore": "¿Aún no has decidido por dónde empezar?",
+      "exploreSubtitle": "Elige una de las rutas recomendadas abajo para comenzar."
+    },
+    "recentActivity": {
+      "title": "Actividad reciente",
+      "empty": "Aún no has completado ningún tema. ¡Empieza hoy!",
+      "completedTopic": "Completaste: {topicTitle}",
+      "timeAgo": {
+        "justNow": "Hace un momento",
+        "minutesAgo": "Hace {count} min",
+        "hoursAgo": "Hace {count} h",
+        "daysAgo": "Hace {count} días"
+      }
+    },
+    "paths": {
+      "web": {
+        "title": "Desarrollo Web",
+        "subtitle": "HTML → React → Full Stack"
+      },
+      "pythonLinux": {
+        "title": "Python & Linux",
+        "subtitle": "Terminal → Python → Automatización"
+      },
+      "aiEngineering": {
+        "title": "AI Engineering",
+        "subtitle": "LLMs → RAG → Agents → MCP"
+      },
+      "englishDev": {
+        "title": "English for Devs",
+        "subtitle": "Vocabulario → Reading → Speaking"
+      }
+    }
+  },
+  "learn": {
+    "sidebar": {
+      "searchPlaceholder": "Buscar tema...",
+      "searchNoResults": "Sin resultados para \"{query}\"",
+      "globalProgress": "Progreso global",
+      "pathProgress": "Progreso en {pathName}",
+      "collapseAll": "Colapsar todo",
+      "expandAll": "Expandir todo"
+    },
+    "topic": {
+      "markComplete": "Marcar como completado",
+      "markIncomplete": "Marcar como no completado",
+      "completed": "¡Completado!",
+      "difficulty": {
+        "beginner": "Principiante",
+        "intermediate": "Intermedio",
+        "advanced": "Avanzado"
+      },
+      "analogy": "Analogía",
+      "resources": "Recursos",
+      "miniproject": "Mini-proyecto",
+      "milestone": "Hito alcanzado",
+      "navigation": {
+        "previous": "Tema anterior",
+        "next": "Siguiente tema",
+        "nextPhase": "Siguiente fase",
+        "allDone": "¡Completaste todos los temas de esta fase!"
+      },
+      "resourceBadges": {
+        "free": "GRATIS",
+        "video": "Video",
+        "article": "Artículo",
+        "course": "Curso",
+        "tool": "Herramienta",
+        "book": "Libro"
+      }
+    },
+    "phase": {
+      "modules": "{count, plural, one {# módulo} other {# módulos}}",
+      "topics": "{count, plural, one {# tema} other {# temas}}",
+      "startPhase": "Comenzar fase",
+      "continuePhase": "Continuar fase",
+      "completePhase": "Fase completada ✓",
+      "salary": "Salario estimado: {range}",
+      "freelance": "Freelance: {range}"
+    },
+    "path": {
+      "overview": "Vista general",
+      "phases": "Fases",
+      "startPath": "Comenzar ruta",
+      "continuePath": "Continuar donde lo deje",
+      "totalWeeks": "{count} semanas",
+      "totalTopics": "{count} temas"
+    }
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Algo salió mal",
+    "retry": "Intentar de nuevo",
+    "back": "Regresar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "open": "Abrir",
+    "new": "Nuevo",
+    "edit": "Editar",
+    "delete": "Eliminar"
+  },
+  "onboarding": {
+    "steps": {
+      "level": "Nivel",
+      "summary": "Plan",
+      "customize": "Ritmo",
+      "completion": "Listo"
+    },
+    "level": {
+      "title": "Verifiquemos tu nivel",
+      "subtitle": "Para asegurarnos de que esta ruta es la ideal para ti.",
+      "beginnerCard": {
+        "title": "Soy Principiante",
+        "description": "No tengo experiencia previa en programación o desarrollo web."
+      },
+      "intermediateCard": {
+        "title": "Ya sé programar",
+        "description": "Tengo experiencia con código y quiero especializarme en DevOps + AI Engineering.",
+        "badge": "DevOps · AI · Cloud · K8s"
+      },
+      "confirmButton": "Confirmar y ver mi plan"
+    },
+    "summary": {
+      "title": "Tu camino a {path}",
+      "subtitle": "{subtitle}",
+      "phaseCount": "{count} Fases",
+      "moduleCount": "{count} Módulos",
+      "topicsCount": "{count} Temas",
+      "continueButton": "Personalizar mi ritmo"
+    },
+    "customize": {
+      "title": "¿Cuánto tiempo puedes dedicarle?",
+      "subtitle": "Calcularemos tu fecha estimada de graduación basado en tu disponibilidad.",
+      "hoursLabel": "Horas por semana",
+      "estimationBox": {
+        "title": "Tu estimación",
+        "totalWeeks": "{count} semanas de estudio",
+        "readyDate": "Listo para trabajar: {date}",
+        "intensity": {
+          "low": "Ritmo relajado",
+          "medium": "Ritmo constante",
+          "high": "Ritmo intensivo"
+        }
+      },
+      "startButton": "Guardar y empezar mi ruta"
+    },
+    "survey": {
+      "title": "Cuéntanos un poco más sobre ti",
+      "subtitle": "Queremos personalizar tu experiencia según tu perfil actual.",
+      "role": {
+        "title": "Tu rol profesional actual",
+        "options": {
+          "frontend": "Frontend Developer",
+          "backend": "Backend Developer",
+          "fullstack": "Full Stack Developer",
+          "other": "Otro / Buscando mi primer empleo"
+        }
+      },
+      "tech": {
+        "title": "¿Qué tecnologías dominas?",
+        "subtitle": "Selecciona las que usas actualmente",
+        "options": {
+          "frontend": ["React", "Next.js", "Vue", "Angular", "Tailwind CSS", "TypeScript"],
+          "backend": ["Node.js", "Python", "Go", "Java", "PostgreSQL", "MongoDB", "Redis"],
+          "fullstack": ["MERN / PERN", "Next.js + Supabase", "T3 Stack", "Laravel", "Django", "Ruby on Rails"],
+          "otherTech": "Otras tecnologías"
+        }
+      },
+      "objectives": {
+        "title": "¿Cuál es tu objetivo principal?",
+        "subtitle": "Selecciona todas las que apliquen",
+        "options": {
+          "devops": "Aprender DevOps & SRE",
+          "ai": "Integrar IA en mis proyectos",
+          "logic": "Mejorar mi lógica de programación",
+          "architecture": "Arquitectura y Sistemas",
+          "cloud": "Dominar la Nube (AWS/GCP/Azure)",
+          "career": "Mejorar mi carrera profesional"
+        }
+      },
+      "continueButton": "Continuar al ritmo de estudio"
+    }
+  }
+}

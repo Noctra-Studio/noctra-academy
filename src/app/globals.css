@@ -1,26 +1,176 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* ── shadcn/ui: variables base en modo oscuro ── */
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Noctra design tokens — mapeados al sistema de shadcn */
+    --background: 220 20% 5%;           /* #070a10 */
+    --foreground: 214 32% 91%;          /* #e2e8f0 */
+
+    --card: 220 18% 9%;                 /* #0d1117 */
+    --card-foreground: 214 32% 91%;
+
+    --popover: 220 18% 9%;
+    --popover-foreground: 214 32% 91%;
+
+    --primary: 160 84% 39%;             /* #10b981 */
+    --primary-foreground: 220 20% 5%;
+
+    --secondary: 220 16% 13%;           /* #161b22 */
+    --secondary-foreground: 214 32% 91%;
+
+    --muted: 220 16% 13%;
+    --muted-foreground: 215 20% 55%;    /* #94a3b8 */
+
+    --accent: 220 16% 16%;              /* #1e252f */
+    --accent-foreground: 214 32% 91%;
+
+    --destructive: 0 91% 71%;           /* #f87171 */
+    --destructive-foreground: 220 20% 5%;
+
+    --border: 220 14% 17%;              /* #21282f */
+    --input: 220 14% 17%;
+    --ring: 160 84% 39%;                /* primary para focus ring */
+
+    --radius: 0.5rem;                   /* 8px — base radius */
   }
 }
 
+/* ── Tokens propios de Noctra (fuera del sistema shadcn) ── */
+@theme {
+  /* Superficies */
+  --color-bg: #0A0A0A;
+  --color-surface: #111111;
+  --color-surface-2: #161616;
+  --color-surface-3: #1A1A1A;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-2: rgba(255, 255, 255, 0.15);
+
+  /* Texto */
+  --color-text: #F0F0F0;
+  --color-text-2: #A0A0A0;
+  --color-text-3: #737373;
+
+  /* Accents por path de aprendizaje */
+  --color-web: #38bdf8;
+  --color-web-dim: rgba(56,189,248,0.12);
+  --color-python: #facc15;
+  --color-python-dim: rgba(250,204,21,0.12);
+  --color-ai: #e879f9;
+  --color-ai-dim: rgba(232,121,249,0.12);
+  --color-english: #4ade80;
+  --color-english-dim: rgba(74,222,128,0.12);
+
+  /* Brand */
+  --color-primary: #10b981;
+  --color-primary-hover: #059669;
+  --color-primary-dim: rgba(16,185,129,0.15);
+  --color-danger: #f87171;
+  --color-danger-dim: rgba(248,113,113,0.15);
+  --color-warning: #fbbf24;
+
+  /* Tipografía */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'Courier New', monospace;
+
+  /* Radio extra (shadcn ya tiene --radius) */
+  --radius-sm: 4px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.6);
+  --shadow-elevated: 0 10px 40px rgba(0,0,0,0.8);
+  --shadow-glow-primary: 0 0 30px rgba(16,185,129,0.25);
+}
+
+@utility glass {
+  background: rgba(15, 15, 15, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+@utility glass-card {
+  background: linear-gradient(145deg, rgba(30, 30, 35, 0.4) 0%, rgba(10, 10, 12, 0.6) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+@utility glass-panel {
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ── Reset global ── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(30, 27, 75, 0.4), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(15, 23, 42, 0.6), transparent 50%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-3); }
+
+/* ── Selección ── */
+::selection {
+  background: var(--color-primary-dim);
+  color: var(--color-text);
+}
+
+/* ── Focus ring — shadcn usa ring, lo sobreescribimos al brand ── */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Animaciones ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: var(--progress-target, 0%); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes confettiBurst {
+  0%   { transform: scale(0) rotate(0deg);   opacity: 1; }
+  60%  { transform: scale(1.3) rotate(180deg); opacity: 1; }
+  100% { transform: scale(1) rotate(360deg); opacity: 0.8; }
 }

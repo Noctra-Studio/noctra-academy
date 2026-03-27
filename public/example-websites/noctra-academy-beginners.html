@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noctra Academy — De cero a desarrollador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070a10;
+  --surface: #0d1117;
+  --surface2: #161b22;
+  --surface3: #1e252f;
+  --border: #21282f;
+  --border2: #2d3748;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --accent: #10b981;
+  --sidebar-w: 280px;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 100;
+}
+.sidebar-header {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+.sidebar-logo span { color: var(--accent); }
+.sidebar-sub {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.search-wrap {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.search-input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text);
+  font-family: 'Sora', sans-serif;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input::placeholder { color: var(--text3); }
+.search-input:focus { border-color: var(--accent); }
+
+.global-progress {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.gp-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.gp-bar {
+  height: 4px;
+  background: var(--surface3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.gp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #6366f1);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.path-selector {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.path-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; font-weight: 600; }
+.path-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  margin-bottom: 4px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 7px;
+  color: var(--text2);
+  font-family: 'Sora', sans-serif;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.path-btn:hover, .path-btn.active {
+  background: var(--surface3);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.nav-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+.nav-scroll::-webkit-scrollbar { width: 4px; }
+.nav-scroll::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+.nav-phase {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  text-decoration: none;
+  color: var(--text2);
+  transition: all 0.15s;
+  position: relative;
+  cursor: pointer;
+}
+.nav-phase:hover { background: var(--surface2); color: var(--text); }
+.nav-phase.active {
+  background: var(--surface2);
+  color: var(--text);
+}
+.nav-phase.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+.nav-emoji { font-size: 16px; flex-shrink: 0; }
+.nav-info { flex: 1; min-width: 0; }
+.nav-phase-num { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text3); font-weight: 600; }
+.nav-phase-title { display: block; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border2);
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+.nav-dot.started { background: var(--accent); }
+.nav-dot.complete { background: #6366f1; }
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  padding: 0 0 80px 0;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0d1117 0%, #0a1628 50%, #0e0d1a 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 64px 48px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: 30%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: #10b981;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  max-width: 700px;
+}
+.hero h1 span { color: #10b981; }
+.hero-desc {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+.hero-stat-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -1px;
+}
+.hero-stat-label {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── PHASE ── */
+.phase { border-bottom: 1px solid var(--border); }
+
+.phase-banner {
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  padding: 48px 48px 32px;
+  border-bottom: 1px solid var(--border);
+}
+.phase-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, var(--bg) 0%, color-mix(in srgb, var(--accent) 4%, var(--bg)) 100%);
+}
+.phase-banner-inner { position: relative; z-index: 1; }
+
+.phase-emoji {
+  font-size: 48px;
+  margin-bottom: 12px;
+  display: block;
+}
+.phase-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.phase-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.phase-weeks-badge {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: var(--text2);
+}
+.salary-badge, .freelance-badge {
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.salary-badge { background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.25); color: #818cf8; }
+.freelance-badge { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); color: #10b981; }
+
+.phase-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.phase-subtitle {
+  font-size: 14px;
+  color: var(--text3);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.phase-tagline {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 16px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.phase-description {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+  max-width: 700px;
+  margin-bottom: 20px;
+}
+.phase-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text3);
+}
+.phase-progress-bar {
+  flex: 1;
+  max-width: 160px;
+  height: 4px;
+  background: var(--surface3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.phase-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+.phase-pct { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+/* ── MODULES ── */
+.modules-list { padding: 0; }
+
+.module { border-bottom: 1px solid var(--border); }
+.module:last-child { border-bottom: none; }
+
+.module-header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  color: var(--text);
+  text-align: left;
+  transition: background 0.15s;
+}
+.module-header:hover { background: var(--surface); }
+
+.module-left { display: flex; align-items: center; gap: 12px; }
+.module-weeks {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.module-title { font-size: 16px; font-weight: 700; }
+
+.module-body { display: none; background: var(--bg); }
+.module-body.open { display: block; }
+.module-overview {
+  padding: 20px 48px 16px;
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.7;
+  border-bottom: 1px solid var(--border);
+  max-width: 800px;
+}
+
+/* ── TOPICS ── */
+.topics-list { padding: 0; }
+
+.topic { border-bottom: 1px solid var(--border); }
+.topic:last-child { border-bottom: none; }
+.topic.hidden { display: none; }
+
+.topic-header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 16px 48px 16px 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  color: var(--text);
+  text-align: left;
+  transition: background 0.15s;
+}
+.topic-header:hover { background: var(--surface); }
+.topic-left { display: flex; align-items: center; gap: 12px; }
+
+.topic-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+.topic-title { font-size: 14px; font-weight: 600; }
+.topic.completed .topic-title { text-decoration: line-through; color: var(--text3); }
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--text3);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.topic.open .topic-header .chevron,
+.module.open .module-header .chevron { transform: rotate(180deg); }
+
+.topic-body { display: none; padding: 0 48px 24px 72px; background: var(--surface); }
+.topic-body.open { display: block; }
+
+.topic-explanation {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.topic-explanation p { font-size: 14px; color: var(--text2); line-height: 1.75; }
+
+.analogy {
+  margin-top: 14px;
+  background: rgba(16,185,129,0.05);
+  border: 1px solid rgba(16,185,129,0.15);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.analogy-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #10b981;
+  margin-bottom: 8px;
+}
+.analogy p { font-size: 13px; color: var(--text2); line-height: 1.65; font-style: italic; }
+
+.resources-section { margin-bottom: 16px; }
+.resources-section h5 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text3);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.pills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.resource-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  background: color-mix(in srgb, var(--pill-color) 10%, var(--surface2));
+  border: 1px solid color-mix(in srgb, var(--pill-color) 25%, transparent);
+  color: color-mix(in srgb, var(--pill-color) 90%, var(--text));
+  transition: all 0.15s;
+}
+.resource-pill:hover {
+  background: color-mix(in srgb, var(--pill-color) 18%, var(--surface2));
+  transform: translateY(-1px);
+}
+.pill-icon { font-size: 12px; }
+
+.miniproject {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-left: 3px solid #6366f1;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.miniproject-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.miniproject-header strong { font-size: 12px; font-weight: 700; color: #818cf8; text-transform: uppercase; letter-spacing: 0.5px; }
+.miniproject p { font-size: 13px; color: var(--text2); line-height: 1.65; }
+
+.milestone {
+  background: rgba(16,185,129,0.08);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.milestone span { font-size: 13px; color: #10b981; font-weight: 600; line-height: 1.5; display: block; }
+
+/* ── NO RESULTS ── */
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 80px 48px;
+  color: var(--text3);
+}
+.no-results.visible { display: block; }
+.no-results h3 { font-size: 20px; margin-bottom: 8px; color: var(--text2); }
+
+/* ── MOBILE MENU ── */
+.mobile-toggle {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  color: #000;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(16,185,129,0.4);
+}
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 99;
+}
+
+@media (max-width: 900px) {
+  body { display: block; }
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 150;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.open { display: block; }
+  .main { margin-left: 0; }
+  .hero { padding: 32px 20px 28px; }
+  .hero h1 { font-size: 28px; letter-spacing: -0.5px; }
+  .phase-banner { padding: 32px 20px 24px; }
+  .phase-title { font-size: 24px; }
+  .module-header { padding: 16px 20px; }
+  .module-overview { padding: 16px 20px; }
+  .topic-header { padding: 14px 20px 14px 28px; }
+  .topic-body { padding: 0 20px 20px 28px; }
+  .mobile-toggle { display: flex; align-items: center; justify-content: center; }
+  .hero-stats { gap: 20px; }
+  .hero-stat-num { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">Noctra <span>Academy</span></div>
+    <div class="sidebar-sub">De cero a desarrollador</div>
+  </div>
+
+  <div class="search-wrap">
+    <input type="text" class="search-input" placeholder="Buscar tema, tecnología..." id="searchInput" oninput="handleSearch(this.value)">
+  </div>
+
+  <div class="global-progress">
+    <div class="gp-label">
+      <span>Progreso total</span>
+      <span id="globalPct">0%</span>
+    </div>
+    <div class="gp-bar"><div class="gp-fill" id="globalFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="path-selector">
+    <div class="path-label">Tu camino</div>
+    <button class="path-btn active" onclick="setPath('ambos',this)">🚀 Ambos caminos</button>
+    <button class="path-btn" onclick="setPath('freelancer',this)">🎯 Quiero ser freelancer</button>
+    <button class="path-btn" onclick="setPath('empleado',this)">💼 Quiero conseguir empleo</button>
+  </div>
+
+  <nav class="nav-scroll">
+    <a href="#p0" class="nav-phase" data-id="p0" style="--accent:#38bdf8">
+      <span class="nav-emoji">🌐</span>
+      <div class="nav-info">
+        <span class="nav-phase-num">Fase 0</span>
+        <span class="nav-phase-title">¿Cómo funciona internet?</span>
+      </div>
+      <div class="nav-dot" id="dot-p0"></div>
+    </a>
+    <a href="#p1" class="nav-phase" data-id="p1" style="--accent:#4ade80">
+      <span class="nav-emoji">🛠️</span>
+      <div class="nav-info">
+        <span class="nav-phase-num">Fase 1</span>
+        <span class="nav-phase-title">Tus primeras herramientas</span>
+      </div>
+      <div class="nav-dot" id="dot-p1"></div>
+    </a>
+    <a href="#p2" class="nav-phase" data-id="p2" style="--accent:#a855f7">
+      <span class="nav-emoji">⚡</span>
+      <div class="nav-info">
+        <span class="nav-phase-num">Fase 2</span>
+        <span class="nav-phase-title">No-Code y sitios profesionales</span>
+      </div>
+      <div class="nav-dot" id="dot-p2"></div>
+    </a>
+    <a href="#p3" class="nav-phase" data-id="p3" style="--accent:#fbbf24">
+      <span class="nav-emoji">✨</span>
+      <div class="nav-info">
+        <span class="nav-phase-num">Fase 3</span>
+        <span class="nav-phase-title">JavaScript — Dale vida a tu sitio</span>
+      </div>
+      <div class="nav-dot" id="dot-p3"></div>
+    </a>
+    <a href="#p4" class="nav-phase" data-id="p4" style="--accent:#60a5fa">
+      <span class="nav-emoji">🏗️</span>
+      <div class="nav-info">
+        <span class="nav-phase-num">Fase 4</span>
+        <span class="nav-phase-title">Full Stack Development</span>
+      </div>
+      <div class="nav-dot" id="dot-p4"></div>
+    </a>
+    <a href="#p5" class="nav-phase" data-id="p5" style="--accent:#34d399">
+      <span class="nav-emoji">🚀</span>
+      <div class="nav-info">
+        <span class="nav-phase-num">Fase 5</span>
+        <span class="nav-phase-title">DevOps — del código a producción</span>
+      </div>
+      <div class="nav-dot" id="dot-p5"></div>
+    </a>
+    <a href="#p6" class="nav-phase" data-id="p6" style="--accent:#f87171">
+      <span class="nav-emoji">🔐</span>
+      <div class="nav-info">
+        <span class="nav-phase-num">Fase 6</span>
+        <span class="nav-phase-title">Ciberseguridad</span>
+      </div>
+      <div class="nav-dot" id="dot-p6"></div>
+    </a>
+    <a href="#p7" class="nav-phase" data-id="p7" style="--accent:#818cf8">
+      <span class="nav-emoji">💼</span>
+      <div class="nav-info">
+        <span class="nav-phase-num">Fase 7</span>
+        <span class="nav-phase-title">Tu carrera profesional</span>
+      </div>
+      <div class="nav-dot" id="dot-p7"></div>
+    </a></nav>
+</aside>
+
+<div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- Main -->
+<main class="main">
+  <div class="hero">
+    <div class="hero-badge">✦ Noctra Academy — Gratuito</div>
+    <h1>De cero a <span>desarrollador</span><br>en 72 semanas</h1>
+    <p class="hero-desc">El camino completo para quien no sabe nada de programación. Sin prerequisitos, sin jerga innecesaria. Solo el camino más directo de donde estás a donde quieres estar.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">72</span>
+        <span class="hero-stat-label">Semanas</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">8</span>
+        <span class="hero-stat-label">Fases</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">22</span>
+        <span class="hero-stat-label">Módulos</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">37</span>
+        <span class="hero-stat-label">Temas</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="content">
+    
+<section class="phase" id="p0" data-accent="#38bdf8">
+  <div class="phase-banner" style="--accent:#38bdf8;--bg:#0f172a">
+    <div class="phase-banner-inner">
+      <div class="phase-meta">
+        <span class="phase-number">Fase 0</span>
+        <span class="phase-weeks-badge">Semanas 1–3</span>
+        
+        
+      </div>
+      <div class="phase-emoji">🌐</div>
+      <h2 class="phase-title">¿Cómo funciona internet?</h2>
+      <p class="phase-subtitle">Antes de escribir una línea de código</p>
+      <p class="phase-tagline">Entiende el mundo antes de construirlo</p>
+      <p class="phase-description">Todo desarrollador necesita entender cómo funciona el ecosistema en el que trabaja. Esta fase no tiene código — es puro modelo mental. Al terminar, sabrás explicarle a cualquier persona cómo funciona internet, qué es un sitio web, y por qué Google te encuentra (o no te encuentra).</p>
+      <div class="phase-stats">
+        <span>2 módulos</span>
+        <span>·</span>
+        <span>6 temas</span>
+        <div class="phase-progress-bar"><div class="phase-progress-fill" id="prog-p0" style="width:0%;background:#38bdf8"></div></div>
+        <span class="phase-pct" id="pct-p0">0%</span>
+      </div>
+    </div>
+  </div>
+  <div class="modules-list">
+<div class="module" id="m0-1">
+  <button class="module-header" onclick="toggleModule('m0-1')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 1</span>
+      <span class="module-title">Cómo funciona internet</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m0-1">
+    <p class="module-overview">Internet no es magia — es una red de computadoras hablándose entre sí siguiendo reglas muy específicas. Aquí aprendes esas reglas.</p>
+    <div class="topics-list">
+<div class="topic" id="t0-1-1">
+  <button class="topic-header" onclick="toggleTopic('t0-1-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t0-1-1')" title="Marcar como completado">
+      <span class="topic-title">¿Qué es un sitio web?</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t0-1-1">
+    <div class="topic-explanation">
+      <p>Un sitio web es un conjunto de archivos (texto, imágenes, código) guardados en una computadora especial llamada servidor, que está conectada a internet 24/7. Cuando escribes 'google.com' en tu browser, tu computadora le pide esos archivos al servidor de Google, y Google te los manda. Tu browser los lee y los convierte en lo que ves en pantalla.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Es como una tienda física: el servidor es la bodega, el dominio (google.com) es la dirección, y tu browser es el camión repartidor que va a recoger los productos.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=7_LPdttKXPc" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Cómo funciona internet en 5 minutos (español)</span>
+    </a>
+    <a href="https://developer.mozilla.org/es/docs/Learn/Getting_started_with_the_web/What_will_your_website_look_like" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>¿Qué es un sitio web? — MDN en español</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=72snZctFFtA" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>DNS explicado sin tecnicismos</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Dibuja en papel el camino que recorre una página web desde que alguien escribe una URL hasta que ve el contenido. Incluye: usuario → browser → DNS → servidor → respuesta.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t0-1-2">
+  <button class="topic-header" onclick="toggleTopic('t0-1-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t0-1-2')" title="Marcar como completado">
+      <span class="topic-title">Dominios, hosting y servidores</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t0-1-2">
+    <div class="topic-explanation">
+      <p>El dominio es la dirección de tu sitio (mitienda.com). El hosting es la computadora donde viven tus archivos. Son dos cosas distintas que se conectan. Compras el dominio en un lugar (ej. Namecheap) y el hosting en otro (ej. Vercel, Hostinger). El DNS es el directorio telefónico de internet que conecta uno con otro.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>El dominio es el nombre de tu negocio en el directorio, el hosting es el local físico donde operas. Puedes cambiar de local sin cambiar de nombre.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=I0J4s9qLHRc" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Dominio vs Hosting — explicación simple</span>
+    </a>
+    <a href="https://www.cloudflare.com/es-es/learning/dns/what-is-dns/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Cómo funciona el DNS — Cloudflare</span>
+    </a>
+    <a href="https://www.namecheap.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Namecheap — compra dominios baratos</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Busca el dominio de un negocio local que conozcas. Usa whois.domaintools.com para ver quién lo registró, cuándo, y dónde tiene el hosting. Escribe lo que encontraste.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t0-1-3">
+  <button class="topic-header" onclick="toggleTopic('t0-1-3')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t0-1-3')" title="Marcar como completado">
+      <span class="topic-title">HTTP, HTTPS y por qué importa el candado</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t0-1-3">
+    <div class="topic-explanation">
+      <p>HTTP es el protocolo que usan tu browser y el servidor para hablar. HTTPS es la versión segura — encripta la conversación para que nadie intermedio la pueda leer. El candado verde en la barra del browser significa que la conexión es HTTPS. Google penaliza los sitios sin HTTPS en sus resultados de búsqueda.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>HTTP es como hablar en voz alta en un café público — cualquiera puede escuchar. HTTPS es como hablar en un cuarto sellado donde solo tú y la otra persona pueden escuchar.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=hExRDVZHhig" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>HTTP vs HTTPS explicado</span>
+    </a>
+    <a href="https://developers.google.com/search/docs/crawling-indexing/https" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Por qué HTTPS importa — Google</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Abre 5 sitios web que uses frecuentemente. ¿Cuáles tienen HTTPS? ¿Alguno no lo tiene? Anota cuáles sí y cuáles no, y busca si esos sitios manejan información personal.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m0-2">
+  <button class="module-header" onclick="toggleModule('m0-2')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 2–3</span>
+      <span class="module-title">SEO: Cómo te encuentran en Google</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m0-2">
+    <p class="module-overview">SEO (Search Engine Optimization) es el arte de aparecer en Google cuando alguien busca lo que tú ofreces. No es magia negra — es entender cómo piensan los algoritmos y darles lo que quieren.</p>
+    <div class="topics-list">
+<div class="topic" id="t0-2-1">
+  <button class="topic-header" onclick="toggleTopic('t0-2-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t0-2-1')" title="Marcar como completado">
+      <span class="topic-title">Cómo funciona Google</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t0-2-1">
+    <div class="topic-explanation">
+      <p>Google tiene robots (llamados 'crawlers' o 'arañas') que visitan todos los sitios web del mundo, leen su contenido y lo guardan en una base de datos gigante (el 'índice'). Cuando alguien busca algo, Google consulta ese índice y ordena los resultados según cientos de factores — relevancia, velocidad del sitio, cuántos otros sitios te recomiendan, si el contenido es bueno, y más.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Google es como una biblioteca gigante. Los crawlers son los bibliotecarios que leen y catalogan cada libro. Cuando buscas algo, la biblioteca te recomienda los libros más relevantes y confiables sobre ese tema.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=0eKVizvYSUQ" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Cómo funciona Google Search — oficial</span>
+    </a>
+    <a href="https://developers.google.com/search/docs/beginner/seo-starter-guide?hl=es" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Guía de inicio de SEO — Google</span>
+    </a>
+    <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Google Search Console — gratis</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Busca en Google '"dentista" + el nombre de tu ciudad'. Analiza el primer resultado orgánico (no el anuncio). ¿Qué palabras usa en el título? ¿Qué dice la descripción? ¿Por qué crees que está en primer lugar?</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t0-2-2">
+  <button class="topic-header" onclick="toggleTopic('t0-2-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t0-2-2')" title="Marcar como completado">
+      <span class="topic-title">Palabras clave y búsqueda de intención</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t0-2-2">
+    <div class="topic-explanation">
+      <p>Las palabras clave son los términos que la gente escribe en Google. Pero más importante que las palabras es la intención detrás: ¿están buscando información, comparando opciones, o listos para comprar? Un dentista en Querétaro quiere aparecer cuando alguien busca 'dentista Querétaro urgencias' (intención de compra alta) más que cuando busca 'cuántos dientes tiene un humano' (intención informacional).</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Es como saber qué preguntas hace tu cliente ideal justo antes de contratar a alguien como tú. Responder esas preguntas en tu sitio te pone al frente de la fila.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://ads.google.com/home/tools/keyword-planner/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Google Keyword Planner — gratis con cuenta Google Ads</span>
+    </a>
+    <a href="https://neilpatel.com/ubersuggest/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Ubersuggest — herramienta gratuita de palabras clave</span>
+    </a>
+    <a href="https://ahrefs.com/blog/es/intencion-de-busqueda/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Intención de búsqueda explicada — Ahrefs</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=OMJQSfPxQHQ" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Cómo encontrar palabras clave para tu negocio</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Elige un negocio local (puede ser tuyo o de un familiar). Usa Ubersuggest para encontrar 10 palabras clave relevantes. Agrúpalas por intención: informacional, comparación, y compra. Guarda la lista.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t0-2-3">
+  <button class="topic-header" onclick="toggleTopic('t0-2-3')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t0-2-3')" title="Marcar como completado">
+      <span class="topic-title">SEO técnico básico</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t0-2-3">
+    <div class="topic-explanation">
+      <p>El SEO técnico es lo que le dice a Google cómo leer tu sitio. Los elementos más importantes son: el título de la página (title tag), la descripción que aparece en Google (meta description), las etiquetas de encabezado (H1, H2, H3), las URL amigables, la velocidad de carga, y que el sitio se vea bien en celular.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Es como la ficha del libro en la biblioteca: si la ficha está mal escrita o incompleta, el bibliotecario no sabe cómo catalogar el libro y los lectores no lo encuentran.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Google PageSpeed Insights — mide velocidad gratis</span>
+    </a>
+    <a href="https://www.screamingfrog.co.uk/seo-spider/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Screaming Frog — auditoría SEO gratuita (hasta 500 URLs)</span>
+    </a>
+    <a href="https://es.semrush.com/blog/seo-tecnico/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Checklist SEO técnico para principiantes — Semrush</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Analiza un sitio web que uses frecuentemente con PageSpeed Insights. ¿Qué puntuación tiene en mobile? ¿Qué sugiere mejorar? Anota los 3 principales problemas que identifica.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div></div>
+</section>
+<section class="phase" id="p1" data-accent="#4ade80">
+  <div class="phase-banner" style="--accent:#4ade80;--bg:#0c1a0e">
+    <div class="phase-banner-inner">
+      <div class="phase-meta">
+        <span class="phase-number">Fase 1</span>
+        <span class="phase-weeks-badge">Semanas 4–10</span>
+        
+        <span class="freelance-badge">🎯 Freelance: Con esto puedes hacer landing pages muy simples</span>
+      </div>
+      <div class="phase-emoji">🛠️</div>
+      <h2 class="phase-title">Tus primeras herramientas</h2>
+      <p class="phase-subtitle">HTML, CSS y el browser como aula</p>
+      <p class="phase-tagline">El código no es difícil — es un idioma nuevo</p>
+      <p class="phase-description">HTML y CSS son los bloques de construcción de todo sitio web. No son 'programación' en el sentido complejo — son instrucciones de estructura y estilo que cualquier persona puede aprender. Al terminar esta fase tendrás tu primera página web real publicada en internet.</p>
+      <div class="phase-stats">
+        <span>3 módulos</span>
+        <span>·</span>
+        <span>7 temas</span>
+        <div class="phase-progress-bar"><div class="phase-progress-fill" id="prog-p1" style="width:0%;background:#4ade80"></div></div>
+        <span class="phase-pct" id="pct-p1">0%</span>
+      </div>
+    </div>
+  </div>
+  <div class="modules-list">
+<div class="module" id="m1-1">
+  <button class="module-header" onclick="toggleModule('m1-1')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 4–5</span>
+      <span class="module-title">HTML: la estructura de todo</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m1-1">
+    <p class="module-overview">HTML es el esqueleto de cualquier página web. Define qué hay en la página — títulos, párrafos, imágenes, botones, formularios. No es un lenguaje de programación, es un lenguaje de marcado. Si puedes escribir en Word, puedes aprender HTML.</p>
+    <div class="topics-list">
+<div class="topic" id="t1-1-1">
+  <button class="topic-header" onclick="toggleTopic('t1-1-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t1-1-1')" title="Marcar como completado">
+      <span class="topic-title">Tu primera página HTML</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t1-1-1">
+    <div class="topic-explanation">
+      <p>HTML usa 'etiquetas' (tags) para decirle al browser qué es cada elemento. <h1> es un título grande, <p> es un párrafo, <img> es una imagen, <a> es un link. Cada etiqueta abre (<p>) y cierra (</p>). El browser lee estas etiquetas y las convierte en la página visual que ves.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>HTML es como el guión de una obra de teatro — describe qué personajes hay, qué dicen, y en qué orden aparecen. CSS (que viene después) es el director que decide cómo se ven y se mueven.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.freecodecamp.org/espanol/learn/2022/responsive-web-design/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>HTML desde cero — FreeCodeCamp (gratis)</span>
+    </a>
+    <a href="https://developer.mozilla.org/es/docs/Learn/HTML/Introduction_to_HTML" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Introducción a HTML — MDN en español</span>
+    </a>
+    <a href="https://codepen.io" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>CodePen — escribe y ve HTML en tiempo real</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=kUMe1FH4CHE" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>HTML en 1 hora para principiantes</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Crea un archivo index.html en tu computadora. Construye una página de presentación personal con: tu nombre en H1, una descripción en párrafo, y 3 links a redes sociales. Ábrela en tu browser.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t1-1-2">
+  <button class="topic-header" onclick="toggleTopic('t1-1-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t1-1-2')" title="Marcar como completado">
+      <span class="topic-title">Formularios y elementos interactivos</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t1-1-2">
+    <div class="topic-explanation">
+      <p>Los formularios son cómo los usuarios te mandan información — campos de texto, botones, checkboxes, menús. Todo sitio web que recolecta datos (registro, contacto, pedidos) usa formularios HTML. Aprender a construirlos bien es una habilidad directamente facturable.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Un formulario HTML es como una hoja de papel en blanco con espacios para llenar — el HTML define los espacios, y cuando alguien llena y manda el formulario, esa información va a algún lugar (tu email, una base de datos, etc.).</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://developer.mozilla.org/es/docs/Learn/Forms/Your_first_form" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Formularios HTML — MDN en español</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=fNcJuPIZ2WE" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Formularios HTML desde cero</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Agrega un formulario de contacto a tu página personal del mini-proyecto anterior. Incluye: nombre, email, y mensaje. No necesita funcionar todavía — solo que se vea bien.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m1-2">
+  <button class="module-header" onclick="toggleModule('m1-2')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 6–8</span>
+      <span class="module-title">CSS: hacer que todo se vea bien</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m1-2">
+    <p class="module-overview">CSS es el lenguaje que controla cómo se ve tu página — colores, fuentes, tamaños, espacios, animaciones. Separa el 'qué hay' (HTML) del 'cómo se ve' (CSS). Dominar CSS es lo que diferencia un sitio aburrido de uno profesional.</p>
+    <div class="topics-list">
+<div class="topic" id="t1-2-1">
+  <button class="topic-header" onclick="toggleTopic('t1-2-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t1-2-1')" title="Marcar como completado">
+      <span class="topic-title">Selectores, propiedades y valores</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t1-2-1">
+    <div class="topic-explanation">
+      <p>CSS funciona con reglas: 'selector { propiedad: valor; }'. El selector elige qué elemento afectar, la propiedad dice qué cambiar, y el valor dice cómo cambiarlo. Por ejemplo: 'h1 { color: red; }' hace que todos los títulos sean rojos. 'p { font-size: 18px; }' hace que todos los párrafos tengan texto de 18 píxeles.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>CSS es como un manual de estilo de una revista — define que todos los títulos van en tal fuente, todos los precios van en verde, todos los botones tienen esquinas redondeadas. Lo defines una vez y aplica a todo.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.freecodecamp.org/espanol/learn/2022/responsive-web-design/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>CSS desde cero — FreeCodeCamp (gratis)</span>
+    </a>
+    <a href="https://css-tricks.com/almanac/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>CSS Tricks — referencia completa</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=1PnVor36_40" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>CSS en 1 hora — tutorial completo</span>
+    </a>
+    <a href="https://coolors.co" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Coolors — generador de paletas de colores</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Aplica estilos a tu página de presentación: elige una paleta de 3 colores, cambia la fuente a algo de Google Fonts, agrega un fondo de color, y haz que los links cambien de color al pasar el mouse.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t1-2-2">
+  <button class="topic-header" onclick="toggleTopic('t1-2-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t1-2-2')" title="Marcar como completado">
+      <span class="topic-title">Flexbox y Grid — el layout moderno</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t1-2-2">
+    <div class="topic-explanation">
+      <p>Flexbox y CSS Grid son las herramientas modernas para organizar elementos en pantalla. Flexbox es ideal para una dimensión (una fila o una columna de elementos). Grid es ideal para dos dimensiones (filas y columnas al mismo tiempo). Entender estos dos sistemas te permite recrear prácticamente cualquier layout que veas en internet.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Flexbox es como acomodar libros en un estante: decides si van en fila o columna, si están juntos o espaciados, si se alinean arriba o abajo. Grid es como diseñar la planta de un edificio: defines las habitaciones y su tamaño antes de amueblarlas.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://flexboxfroggy.com/#es" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Flexbox Froggy — aprende flexbox jugando</span>
+    </a>
+    <a href="https://cssgridgarden.com/#es" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Grid Garden — aprende grid jugando</span>
+    </a>
+    <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Guía completa de Flexbox — CSS Tricks</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=fYq5PXgSsbE" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Flexbox en 15 minutos</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Recrea la estructura de la homepage de cualquier sitio que te guste usando solo HTML y CSS con Flexbox o Grid. No necesita verse idéntica — solo la estructura general: navbar, hero, sección de 3 columnas, footer.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t1-2-3">
+  <button class="topic-header" onclick="toggleTopic('t1-2-3')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t1-2-3')" title="Marcar como completado">
+      <span class="topic-title">Diseño responsivo — que se vea bien en celular</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t1-2-3">
+    <div class="topic-explanation">
+      <p>Más del 60% del tráfico web viene de celulares. Un sitio que no se ve bien en mobile pierde más de la mitad de sus visitantes. El diseño responsivo usa 'media queries' — reglas CSS que solo aplican cuando la pantalla tiene cierto tamaño. También existe el concepto 'mobile-first': diseñar primero para celular y luego ampliar para desktop.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Es como diseñar un menú de restaurante que se ve bien tanto en el menú físico grande como en la tarjetita pequeña. No es dos diseños diferentes — es un diseño que se adapta.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=srvUrASNj0s" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Diseño responsivo desde cero</span>
+    </a>
+    <a href="https://responsivedesignchecker.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Responsive Design Checker — prueba tu sitio en diferentes tamaños</span>
+    </a>
+    <a href="https://developer.mozilla.org/es/docs/Learn/CSS/CSS_layout/Media_queries" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Media queries — MDN en español</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Toma la página que construiste y hazla responsiva. En celular (menos de 768px): el menú va arriba, los textos son más grandes, las columnas se apilan verticalmente. Pruébala en tu celular real.</p></div>
+    <div class="milestone"><span>🎯 Hito: Con HTML + CSS ya puedes hacer landing pages estáticas y cobrar entre $3,000–$6,000 MXN por proyecto sencillo.</span></div>
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m1-3">
+  <button class="module-header" onclick="toggleModule('m1-3')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 9–10</span>
+      <span class="module-title">Publicar tu sitio en internet</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m1-3">
+    <p class="module-overview">De nada sirve un sitio que solo vive en tu computadora. Esta semana aprendes a publicarlo gratis y con dominio propio.</p>
+    <div class="topics-list">
+<div class="topic" id="t1-3-1">
+  <button class="topic-header" onclick="toggleTopic('t1-3-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t1-3-1')" title="Marcar como completado">
+      <span class="topic-title">GitHub y control de versiones básico</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t1-3-1">
+    <div class="topic-explanation">
+      <p>GitHub es donde los desarrolladores guardan su código en la nube. Es como Google Drive pero para código — puedes ver el historial de cambios, volver a versiones anteriores, y colaborar con otros. También es tu portafolio profesional: los empleadores y clientes miran tu GitHub para ver qué has construido.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>GitHub es como el historial de ediciones de un documento de Google Docs — puedes ver cada cambio que hiciste, quién lo hizo, y volver a cualquier versión anterior. Pero para código.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=vlCXdvcgiE0" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Git y GitHub desde cero en español</span>
+    </a>
+    <a href="https://github.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>GitHub — crea tu cuenta gratis</span>
+    </a>
+    <a href="https://skills.github.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>Introducción a Git — GitHub Skills (gratis)</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Crea una cuenta en GitHub. Sube tu página de presentación como tu primer repositorio público. El nombre del repo: 'mi-primera-pagina'.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t1-3-2">
+  <button class="topic-header" onclick="toggleTopic('t1-3-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t1-3-2')" title="Marcar como completado">
+      <span class="topic-title">Hosting gratuito con Vercel o Netlify</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t1-3-2">
+    <div class="topic-explanation">
+      <p>Vercel y Netlify te permiten publicar sitios web estáticos gratis en segundos. Conectas tu repositorio de GitHub y ellos automáticamente publican tu sitio cada vez que actualizas tu código. También te dan un dominio gratuito (tuNombre.vercel.app) y pueden conectar un dominio personalizado que hayas comprado.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Es como tener un local en un centro comercial que no cobra renta — solo tienes que traer tu mercancía (tu código) y ellos se encargan de todo lo demás: luz, seguridad, mantenimiento.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://vercel.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Vercel — hosting gratuito</span>
+    </a>
+    <a href="https://netlify.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Netlify — alternativa gratuita</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=SnrEEW1uTlU" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Cómo publicar tu sitio en Vercel en 5 minutos</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Publica tu página de presentación en Vercel. Comparte el link con alguien. Ese es tu primer sitio en internet.</p></div>
+    <div class="milestone"><span>🎯 Hito: Tienes un sitio web en internet con tu nombre. Ese es tu primer activo digital.</span></div>
+  </div>
+</div></div>
+  </div>
+</div></div>
+</section>
+<section class="phase" id="p2" data-accent="#a855f7">
+  <div class="phase-banner" style="--accent:#a855f7;--bg:#1a0a2e">
+    <div class="phase-banner-inner">
+      <div class="phase-meta">
+        <span class="phase-number">Fase 2</span>
+        <span class="phase-weeks-badge">Semanas 11–18</span>
+        
+        <span class="freelance-badge">🎯 Freelance: $8,000–$18,000 MXN por proyecto</span>
+      </div>
+      <div class="phase-emoji">⚡</div>
+      <h2 class="phase-title">No-Code y sitios profesionales</h2>
+      <p class="phase-subtitle">Herramientas para construir rápido y bien</p>
+      <p class="phase-tagline">Cobra tu primer proyecto esta fase</p>
+      <p class="phase-description">Las herramientas no-code te permiten construir sitios profesionales visualmente, sin escribir código. No es trampa — es eficiencia. Los mejores freelancers conocen estas herramientas porque les permiten entregar proyectos de calidad en menos tiempo, lo que significa más clientes y más dinero.</p>
+      <div class="phase-stats">
+        <span>3 módulos</span>
+        <span>·</span>
+        <span>4 temas</span>
+        <div class="phase-progress-bar"><div class="phase-progress-fill" id="prog-p2" style="width:0%;background:#a855f7"></div></div>
+        <span class="phase-pct" id="pct-p2">0%</span>
+      </div>
+    </div>
+  </div>
+  <div class="modules-list">
+<div class="module" id="m2-1">
+  <button class="module-header" onclick="toggleModule('m2-1')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 11–13</span>
+      <span class="module-title">Webflow — el estándar profesional</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m2-1">
+    <p class="module-overview">Webflow es la herramienta no-code más poderosa del mercado. Genera código limpio, tiene CMS integrado, y es usado por agencias de diseño de todo el mundo. Aprender Webflow es una habilidad directamente facturable.</p>
+    <div class="topics-list">
+<div class="topic" id="t2-1-1">
+  <button class="topic-header" onclick="toggleTopic('t2-1-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t2-1-1')" title="Marcar como completado">
+      <span class="topic-title">Introducción a Webflow</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t2-1-1">
+    <div class="topic-explanation">
+      <p>Webflow es un editor visual que genera HTML, CSS y JavaScript limpio sin que tengas que escribirlo. Tiene una curva de aprendizaje más alta que otras herramientas no-code, pero el resultado es código de calidad profesional que puedes exportar o publicar directamente. Muchas agencias de diseño cobran $5,000–$50,000 USD por sitios hechos en Webflow.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Webflow es como tener los superpoderes de un desarrollador frontend sin saber programar — ves exactamente cómo quedará el sitio mientras lo construyes, y por debajo genera código que cualquier dev profesional aprobaría.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://university.webflow.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>Webflow University — cursos oficiales gratuitos</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=wO_FMBcVtAM" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Webflow desde cero en español — 2 horas</span>
+    </a>
+    <a href="https://webflow.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Webflow — empieza gratis</span>
+    </a>
+    <a href="https://webflow.com/blog/webflow-jobs" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>¿Vale la pena aprender Webflow en 2024?</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Crea una cuenta en Webflow. Clona una plantilla gratuita y personalízala con el nombre, colores y contenido de un negocio ficticio. Publícala con el subdominio gratuito de Webflow.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t2-1-2">
+  <button class="topic-header" onclick="toggleTopic('t2-1-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t2-1-2')" title="Marcar como completado">
+      <span class="topic-title">CMS de Webflow — sitios dinámicos sin base de datos</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t2-1-2">
+    <div class="topic-explanation">
+      <p>El CMS (Content Management System) de Webflow te permite crear sitios donde el contenido puede actualizarse sin tocar el diseño. Ideal para blogs, portafolios, catálogos de productos. El cliente puede actualizar el contenido desde un panel sin necesitar al desarrollador cada vez.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>El CMS es como contratar a un mesero que sabe presentar cualquier platillo de manera elegante. Tú defines cómo se presenta (el diseño), el cliente decide qué platillos hay (el contenido). Cuando cambia el menú, la presentación sigue siendo la misma.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=K_gqCQEgDEo" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Webflow CMS desde cero</span>
+    </a>
+    <a href="https://university.webflow.com/courses/webflow-cms-and-dynamic-content" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>CMS en Webflow — Webflow University</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Agrega un blog al sitio que creaste en el mini-proyecto anterior usando el CMS de Webflow. Crea 3 entradas de blog con contenido ficticio. El cliente debería poder agregar más entradas sin tocar el diseño.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m2-2">
+  <button class="module-header" onclick="toggleModule('m2-2')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 14–15</span>
+      <span class="module-title">Framer — el favorito de los diseñadores</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m2-2">
+    <p class="module-overview">Framer es la alternativa más moderna a Webflow. Tiene mejor integración con Figma, animaciones más fluidas, y una comunidad de diseñadores muy activa. Muchos estudios de diseño lo prefieren para proyectos de alta gama.</p>
+    <div class="topics-list">
+<div class="topic" id="t2-2-1">
+  <button class="topic-header" onclick="toggleTopic('t2-2-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t2-2-1')" title="Marcar como completado">
+      <span class="topic-title">Framer para sitios de alto impacto visual</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t2-2-1">
+    <div class="topic-explanation">
+      <p>Framer nació como herramienta de prototipado y evolucionó a constructor de sitios completos. Su fortaleza está en las animaciones, las transiciones fluidas, y la integración con componentes de React. Si quieres hacer sitios que se ven y se sienten como los de las startups más top del mundo, Framer es la herramienta.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Si Webflow es el Toyota Corolla del no-code (confiable, versátil, muy usado), Framer es el Tesla — más moderno, más impresionante visualmente, y con una curva de aprendizaje diferente.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://framer.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Framer — empieza gratis</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=gDwdZrZAMo0" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Framer desde cero en español</span>
+    </a>
+    <a href="https://www.framer.com/learn/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>Framer Academy — cursos oficiales</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Recrea la homepage de noctra.studio (o cualquier sitio que admires) en Framer. No tiene que ser perfecta — enfócate en el hero y la sección de servicios.</p></div>
+    <div class="milestone"><span>🎯 Hito: Con Webflow o Framer puedes cobrar $8,000–$18,000 MXN por sitios para profesionistas y PyMEs locales.</span></div>
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m2-3">
+  <button class="module-header" onclick="toggleModule('m2-3')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 16–18</span>
+      <span class="module-title">Shopify — e-commerce sin código</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m2-3">
+    <p class="module-overview">Shopify es la plataforma líder de e-commerce en el mundo. Millones de tiendas online funcionan sobre Shopify. Saber configurar y personalizar tiendas Shopify es una de las habilidades freelance más pagadas en LATAM.</p>
+    <div class="topics-list">
+<div class="topic" id="t2-3-1">
+  <button class="topic-header" onclick="toggleTopic('t2-3-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t2-3-1')" title="Marcar como completado">
+      <span class="topic-title">Shopify para freelancers</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t2-3-1">
+    <div class="topic-explanation">
+      <p>Shopify tiene su propio lenguaje de templates llamado Liquid, pero hay mucho que puedes hacer sin tocarlo. Configurar la tienda, instalar apps, personalizar el tema visual, configurar pagos y envíos, conectar con Meta y Google Ads — todo eso es trabajo freelance bien pagado que no requiere saber programar.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Shopify es como armar y decorar una tienda departamental que ya tiene toda la infraestructura — caja registradora, estantes, sistema de inventario. Tú decides cómo se ve, qué se vende, y cómo se presenta.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.shopify.com/es/partners/academy" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>Shopify Partner Academy — gratis y certificado</span>
+    </a>
+    <a href="https://shopify.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Shopify — 3 meses gratis para practicar</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=0sNBuBqPj_M" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Crear una tienda Shopify desde cero</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Crea una tienda Shopify de prueba (gratis con su trial). Configura: logo, colores, 5 productos con fotos y descripciones, página de About, y configuración de envíos. Conviértete en Shopify Partner para acceder a cuentas de desarrollo ilimitadas.</p></div>
+    <div class="milestone"><span>🎯 Hito: Un desarrollador Shopify básico cobra entre $10,000–$30,000 MXN por configurar una tienda completa.</span></div>
+  </div>
+</div></div>
+  </div>
+</div></div>
+</section>
+<section class="phase" id="p3" data-accent="#fbbf24">
+  <div class="phase-banner" style="--accent:#fbbf24;--bg:#1a1500">
+    <div class="phase-banner-inner">
+      <div class="phase-meta">
+        <span class="phase-number">Fase 3</span>
+        <span class="phase-weeks-badge">Semanas 19–28</span>
+        <span class="salary-badge">💰 $12,000–$20,000 MXN/mes como Junior</span>
+        <span class="freelance-badge">🎯 Freelance: $15,000–$35,000 MXN por proyecto</span>
+      </div>
+      <div class="phase-emoji">✨</div>
+      <h2 class="phase-title">JavaScript — Dale vida a tu sitio</h2>
+      <p class="phase-subtitle">El lenguaje que hace todo interactivo</p>
+      <p class="phase-tagline">Aquí empieza la programación real</p>
+      <p class="phase-description">JavaScript es el único lenguaje de programación que corre en el browser. Con HTML estructuras, con CSS estilizas, y con JavaScript haces que las cosas pasen: menús que se abren, formularios que validan, animaciones que responden al usuario, datos que se cargan sin recargar la página. Es la habilidad que separa a alguien que hace páginas de alguien que hace aplicaciones.</p>
+      <div class="phase-stats">
+        <span>3 módulos</span>
+        <span>·</span>
+        <span>5 temas</span>
+        <div class="phase-progress-bar"><div class="phase-progress-fill" id="prog-p3" style="width:0%;background:#fbbf24"></div></div>
+        <span class="phase-pct" id="pct-p3">0%</span>
+      </div>
+    </div>
+  </div>
+  <div class="modules-list">
+<div class="module" id="m3-1">
+  <button class="module-header" onclick="toggleModule('m3-1')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 19–22</span>
+      <span class="module-title">Fundamentos de JavaScript</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m3-1">
+    <p class="module-overview">Antes de hacer cosas interesantes, necesitas dominar los conceptos básicos: variables, tipos de datos, condicionales, ciclos, funciones. Son los mismos conceptos en todos los lenguajes de programación — aprenderlos aquí te sirve para cualquier otro lenguaje después.</p>
+    <div class="topics-list">
+<div class="topic" id="t3-1-1">
+  <button class="topic-header" onclick="toggleTopic('t3-1-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t3-1-1')" title="Marcar como completado">
+      <span class="topic-title">Variables, tipos de datos y operadores</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t3-1-1">
+    <div class="topic-explanation">
+      <p>Una variable es una caja con nombre donde guardas información. En JavaScript hay tres tipos de cajas: const (no cambia), let (puede cambiar), y var (la versión vieja, ya no se usa). Los tipos de datos son: texto (string), números (number), verdadero/falso (boolean), listas (array), y objetos (object). Los operadores son los símbolos para operar sobre esos datos: +, -, *, /, ===, &&, ||.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Las variables son como los cajones de un escritorio: cada cajón tiene un nombre ('documentos importantes', 'papelería', 'pendientes') y guardas cosas específicas en cada uno. No mezclas el contenido.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.freecodecamp.org/espanol/learn/javascript-algorithms-and-data-structures/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>JavaScript desde cero — FreeCodeCamp (gratis)</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=Tz1ycHAh1oY" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>JavaScript desde cero para principiantes — 8 horas</span>
+    </a>
+    <a href="https://es.javascript.info" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>JavaScript.info — la mejor documentación gratuita</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>En la consola del browser (F12 → Console) escribe un programa que pida tu nombre, tu edad, y diga si eres mayor de edad. Usa prompt(), if/else, y console.log().</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t3-1-2">
+  <button class="topic-header" onclick="toggleTopic('t3-1-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t3-1-2')" title="Marcar como completado">
+      <span class="topic-title">Funciones y el DOM</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t3-1-2">
+    <div class="topic-explanation">
+      <p>El DOM (Document Object Model) es la representación de tu HTML como objetos que JavaScript puede manipular. Con JS puedes: cambiar el texto de un elemento, ocultar o mostrar elementos, agregar o quitar clases CSS, y responder a eventos del usuario (clicks, scroll, teclado). Las funciones son bloques de código reutilizable — los defines una vez y los usas cuantas veces quieras.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>El DOM es como un árbol genealógico de tu página HTML. JavaScript puede encontrar cualquier miembro del árbol, cambiar su nombre, hacerlo desaparecer, o agregar nuevos miembros. Las funciones son como recetas de cocina — las escribes una vez y las cocinas cuantas veces necesites.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://developer.mozilla.org/es/docs/Learn/JavaScript/Client-side_web_APIs/Manipulating_documents" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Manipular el DOM — MDN en español</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=FIORjGvT0kk" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>El DOM explicado en 15 minutos</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Agrega JavaScript a tu página de presentación: un botón que cambia el tema de claro a oscuro al hacer click. Sin librerías — solo JavaScript puro y manipulación del DOM.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m3-2">
+  <button class="module-header" onclick="toggleModule('m3-2')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 23–26</span>
+      <span class="module-title">JavaScript moderno y APIs</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m3-2">
+    <p class="module-overview">El JavaScript moderno (ES6+) tiene herramientas mucho más poderosas y elegantes. Las APIs te permiten conectar tu sitio con servicios externos: el clima, Google Maps, pagos, correos, y más.</p>
+    <div class="topics-list">
+<div class="topic" id="t3-2-1">
+  <button class="topic-header" onclick="toggleTopic('t3-2-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t3-2-1')" title="Marcar como completado">
+      <span class="topic-title">Arrow functions, destructuring y async/await</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t3-2-1">
+    <div class="topic-explanation">
+      <p>El JavaScript moderno introdujo sintaxis más limpia y poderosa. Arrow functions son una forma más corta de escribir funciones. Destructuring permite extraer valores de objetos y arrays en una línea. Async/await es la forma moderna de manejar operaciones que toman tiempo (como pedir datos a una API) sin que el browser se congele mientras espera.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Es como actualizar de una moto vieja a una moderna — mismo principio, pero más eficiente, más segura, y más fácil de manejar. El conocimiento fundamental sigue siendo el mismo.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=9O4c7BHFk2c" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>ES6+ completo en español</span>
+    </a>
+    <a href="https://es.javascript.info/async-await" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Async/Await explicado simple</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Reescribe el JavaScript de tus mini-proyectos anteriores usando arrow functions, const/let, y template literals. Si tienes algún setTimeout o fetch, usa async/await.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t3-2-2">
+  <button class="topic-header" onclick="toggleTopic('t3-2-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t3-2-2')" title="Marcar como completado">
+      <span class="topic-title">Consumir APIs públicas</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t3-2-2">
+    <div class="topic-explanation">
+      <p>Una API (Application Programming Interface) es un servicio que te da datos o funcionalidades. Hay miles de APIs públicas y gratuitas: clima, memes, países del mundo, imágenes aleatorias, tipos de cambio. Aprender a pedir datos a una API con fetch() y mostrarlos en tu página es una habilidad fundamental que usan todos los desarrolladores.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Una API es como un mesero en un restaurante — no tienes acceso a la cocina directamente, pero puedes pedirle lo que quieras del menú y él te lo trae. Tú haces el pedido (request) y recibes la comida (response con datos).</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Lista de APIs públicas gratuitas</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=drK3hMbSqNk" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Cómo usar fetch() y APIs en JavaScript</span>
+    </a>
+    <a href="https://openweathermap.org/api" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>OpenWeather API — clima gratis</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Crea un mini-app que muestre el clima actual de cualquier ciudad. El usuario escribe el nombre de la ciudad, presiona 'Buscar', y la app muestra temperatura, humedad y descripción del clima usando la API de OpenWeather.</p></div>
+    <div class="milestone"><span>🎯 Hito: Con JavaScript ya puedes aplicar a trabajos junior. También puedes hacer aplicaciones web más complejas como freelancer.</span></div>
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m3-3">
+  <button class="module-header" onclick="toggleModule('m3-3')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 27–28</span>
+      <span class="module-title">Design Systems y UI Frameworks</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m3-3">
+    <p class="module-overview">Un design system es un conjunto de componentes visuales reutilizables que garantizan consistencia en un producto. Los UI frameworks como Tailwind CSS te dan ese sistema listo para usar.</p>
+    <div class="topics-list">
+<div class="topic" id="t3-3-1">
+  <button class="topic-header" onclick="toggleTopic('t3-3-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t3-3-1')" title="Marcar como completado">
+      <span class="topic-title">Tailwind CSS — el framework que todos usan</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t3-3-1">
+    <div class="topic-explanation">
+      <p>Tailwind CSS es un framework de utilidades que te permite estilizar directamente en tu HTML con clases predefinidas. En lugar de escribir 'color: red; font-size: 18px; margin-top: 16px;' en un archivo CSS separado, escribes 'text-red-500 text-lg mt-4' directamente en tu HTML. Es más rápido, más consistente, y es el estándar de la industria hoy.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Tailwind es como tener un cajón de LEGO donde cada pieza ya sabe cómo se conecta. En lugar de esculpir cada pieza desde cero (CSS tradicional), tomas las piezas que necesitas y las combinas.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://tailwindcss.com/docs" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Tailwind CSS — documentación oficial</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=tS7upsfuxmo" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Tailwind CSS desde cero en español</span>
+    </a>
+    <a href="https://tailwindui.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Tailwind UI — componentes listos (de pago pero vale)</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Reconstruye tu página de presentación usando Tailwind CSS. Usa el CDN para no configurar nada. El resultado debe verse más profesional y con mejor tipografía que tu versión anterior.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div></div>
+</section>
+<section class="phase" id="p4" data-accent="#60a5fa">
+  <div class="phase-banner" style="--accent:#60a5fa;--bg:#0a1628">
+    <div class="phase-banner-inner">
+      <div class="phase-meta">
+        <span class="phase-number">Fase 4</span>
+        <span class="phase-weeks-badge">Semanas 29–44</span>
+        <span class="salary-badge">💰 $20,000–$40,000 MXN/mes</span>
+        <span class="freelance-badge">🎯 Freelance: $30,000–$80,000 MXN por proyecto</span>
+      </div>
+      <div class="phase-emoji">🏗️</div>
+      <h2 class="phase-title">Full Stack Development</h2>
+      <p class="phase-subtitle">Frontend + Backend + Base de datos</p>
+      <p class="phase-tagline">Construye aplicaciones completas</p>
+      <p class="phase-description">Un desarrollador Full Stack puede construir la parte que el usuario ve (frontend) y la parte que maneja los datos y la lógica del negocio (backend). Es la habilidad más versátil y bien pagada en el mercado de tecnología. Con esto puedes construir cualquier aplicación web que imagines.</p>
+      <div class="phase-stats">
+        <span>3 módulos</span>
+        <span>·</span>
+        <span>6 temas</span>
+        <div class="phase-progress-bar"><div class="phase-progress-fill" id="prog-p4" style="width:0%;background:#60a5fa"></div></div>
+        <span class="phase-pct" id="pct-p4">0%</span>
+      </div>
+    </div>
+  </div>
+  <div class="modules-list">
+<div class="module" id="m4-1">
+  <button class="module-header" onclick="toggleModule('m4-1')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 29–33</span>
+      <span class="module-title">React — la librería más popular del mundo</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m4-1">
+    <p class="module-overview">React es la librería de JavaScript más usada en el mundo para construir interfaces de usuario. Fue creada por Facebook y es usada por Meta, Netflix, Airbnb, y miles de empresas. Saber React es prácticamente obligatorio para conseguir trabajo como frontend developer.</p>
+    <div class="topics-list">
+<div class="topic" id="t4-1-1">
+  <button class="topic-header" onclick="toggleTopic('t4-1-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t4-1-1')" title="Marcar como completado">
+      <span class="topic-title">Componentes y props</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t4-1-1">
+    <div class="topic-explanation">
+      <p>React te permite dividir tu interfaz en pedazos reutilizables llamados componentes. Un componente es como un bloque de LEGO con comportamiento propio: tiene su propia apariencia, puede recibir datos externos (props), y puede tener su propio estado interno. Una vez que defines el componente 'Tarjeta de Producto', lo usas 100 veces con diferentes datos sin copiar y pegar código.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Los componentes son como estampas de una colección — cada estampa tiene su propio diseño (apariencia), puede tener diferentes datos (nombre del jugador, posición, estadísticas), pero todas siguen el mismo formato.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.freecodecamp.org/espanol/learn/front-end-development-libraries/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>React desde cero — FreeCodeCamp (gratis)</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=6Jfk8ic3KVk" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>React desde cero en español — curso completo</span>
+    </a>
+    <a href="https://es.react.dev" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>React — documentación oficial en español</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Construye un portafolio personal en React con 3 secciones: Hero, Proyectos, y Contacto. Cada proyecto debe ser un componente separado que recibe el título, descripción y link como props.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t4-1-2">
+  <button class="topic-header" onclick="toggleTopic('t4-1-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t4-1-2')" title="Marcar como completado">
+      <span class="topic-title">Estado, hooks y efectos</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t4-1-2">
+    <div class="topic-explanation">
+      <p>El estado (state) es la memoria interna de un componente — datos que cambian con el tiempo y hacen que el componente se actualice visualmente. Los hooks son funciones especiales de React: useState guarda estado, useEffect ejecuta código cuando algo cambia, useContext comparte datos entre componentes sin pasar props manualmente.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>El estado es como el marcador de un partido de fútbol — empieza en 0-0 y cambia cada que alguien anota. Cada vez que el marcador cambia, la pantalla se actualiza automáticamente.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://es.react.dev/reference/react/useState" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>useState — documentación React</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=TNhaISOUy6Q" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>React Hooks explicados desde cero</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Agrega un carrito de compras a tu portafolio (o crea uno nuevo). Los 'productos' son tus servicios: landing page, tienda Shopify, etc. El usuario puede agregar/quitar servicios y ver el total.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m4-2">
+  <button class="module-header" onclick="toggleModule('m4-2')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 34–38</span>
+      <span class="module-title">Backend con Node.js</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m4-2">
+    <p class="module-overview">El backend es el servidor que maneja la lógica del negocio, la base de datos, y la seguridad. Node.js te permite usar JavaScript tanto en el frontend como en el backend — una sola habilidad, dos lados del desarrollo.</p>
+    <div class="topics-list">
+<div class="topic" id="t4-2-1">
+  <button class="topic-header" onclick="toggleTopic('t4-2-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t4-2-1')" title="Marcar como completado">
+      <span class="topic-title">Node.js y Express — tu primer servidor</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t4-2-1">
+    <div class="topic-explanation">
+      <p>Node.js te permite ejecutar JavaScript fuera del browser, en un servidor. Express es el framework más popular para crear APIs con Node.js — te permite definir 'rutas' (URLs) que responden a peticiones con datos. Con Express puedes construir la API que alimenta tu frontend de React.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Node.js es el idioma que habla tu servidor. Express es el recepcionista del hotel que recibe a los huéspedes (peticiones HTTP), los dirige a la habitación correcta (la función de respuesta), y les da lo que necesitan (los datos).</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=i3OdKwuBjeM" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Node.js y Express desde cero en español</span>
+    </a>
+    <a href="https://expressjs.com/es/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Express — documentación oficial en español</span>
+    </a>
+    <a href="https://www.postman.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Postman — prueba tus APIs</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Crea una API simple con Express que tenga 4 endpoints: GET /productos (lista todos), GET /productos/:id (uno específico), POST /productos (crea uno), DELETE /productos/:id (elimina uno). Pruébala con Postman.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t4-2-2">
+  <button class="topic-header" onclick="toggleTopic('t4-2-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t4-2-2')" title="Marcar como completado">
+      <span class="topic-title">Bases de datos con PostgreSQL</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t4-2-2">
+    <div class="topic-explanation">
+      <p>Una base de datos guarda la información de tu aplicación de forma permanente y organizada. PostgreSQL es la base de datos relacional más poderosa y usada en producción. Los datos se organizan en tablas (como hojas de Excel), y se relacionan entre sí. SQL es el lenguaje para consultar esas tablas.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Una base de datos es como un sistema de archivos súper organizado. Cada tabla es una carpeta, cada fila es un documento, cada columna es un campo del documento. Y SQL es el buscador inteligente que encuentra exactamente lo que necesitas en millones de documentos en milisegundos.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://mode.com/sql-tutorial/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>SQL desde cero — modo.io (gratis)</span>
+    </a>
+    <a href="https://supabase.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Supabase — PostgreSQL gratis en la nube</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=qw--VYLpxG4" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>PostgreSQL desde cero en español</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Conecta tu API de Express a Supabase (PostgreSQL gratuito). Los productos ahora se guardan en una base de datos real, no en un array en memoria. Prueba que persisten aunque reinicias el servidor.</p></div>
+    <div class="milestone"><span>🎯 Hito: Con React + Node + PostgreSQL puedes construir aplicaciones web completas. Este stack es suficiente para conseguir trabajo junior bien pagado.</span></div>
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m4-3">
+  <button class="module-header" onclick="toggleModule('m4-3')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 39–44</span>
+      <span class="module-title">Estructuras de datos y algoritmos</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m4-3">
+    <p class="module-overview">Las estructuras de datos y algoritmos son los fundamentos matemáticos de la programación. No son necesarias para hacer sitios web simples, pero sí para entrevistas técnicas en empresas medianas y grandes, y para escribir código eficiente en proyectos complejos.</p>
+    <div class="topics-list">
+<div class="topic" id="t4-3-1">
+  <button class="topic-header" onclick="toggleTopic('t4-3-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t4-3-1')" title="Marcar como completado">
+      <span class="topic-title">Arrays, objetos y su complejidad</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t4-3-1">
+    <div class="topic-explanation">
+      <p>Las estructuras de datos son formas de organizar información en memoria. Un array es una lista ordenada. Un objeto/mapa es una colección de pares clave-valor. Un stack es una pila (el último en entrar es el primero en salir, como una pila de platos). Una queue es una fila (el primero en entrar es el primero en salir, como en el banco). Conocer cuándo usar cada una es lo que separa al junior del senior.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Las estructuras de datos son como los tipos de contenedores en una cocina: la licuadora (stack), la cinta transportadora (queue), el cajón de especias (mapa/objeto), la canasta (array). Cada una es ideal para ciertas operaciones.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.freecodecamp.org/espanol/learn/coding-interview-prep/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>Algoritmos y estructuras de datos — FreeCodeCamp (gratis)</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=t2CEgPsws3U" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Estructuras de datos en JavaScript — en español</span>
+    </a>
+    <a href="https://leetcode.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>LeetCode — practica para entrevistas técnicas</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Resuelve 10 problemas de nivel Easy en LeetCode. Empieza con 'Two Sum', 'Palindrome Number', y 'Valid Parentheses'. Documenta tu proceso de pensamiento para cada uno.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t4-3-2">
+  <button class="topic-header" onclick="toggleTopic('t4-3-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t4-3-2')" title="Marcar como completado">
+      <span class="topic-title">Algoritmos de búsqueda y ordenamiento</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t4-3-2">
+    <div class="topic-explanation">
+      <p>Los algoritmos son pasos definidos para resolver un problema. Los más importantes para entrevistas son: búsqueda binaria (encontrar un elemento en una lista ordenada en tiempo logarítmico), bubble sort, selection sort, y merge sort (ordenar listas). No necesitas memorizarlos — necesitas entender el concepto de complejidad temporal (Big O Notation) para saber cuándo un algoritmo es eficiente.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Buscar un nombre en una guía telefónica sin orden requiere leer cada página (O(n), lento). Buscar en una guía ordenada alfabéticamente permite ir directamente a la mitad, descartar la mitad que no aplica, y repetir (O(log n), rápido). Esa diferencia importa cuando tienes millones de datos.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=0oDAlMwTrLo" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Big O Notation explicado simple en español</span>
+    </a>
+    <a href="https://visualgo.net/es" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>VisuAlgo — visualiza algoritmos animados</span>
+    </a>
+    <a href="https://www.freecodecamp.org/espanol/news/big-o-notation-guia-para-principiantes/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Guía de Big O para principiantes</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Implementa en JavaScript: búsqueda binaria, bubble sort, y merge sort. Pruébalos con arrays de 100 y 10,000 elementos. Mide el tiempo con console.time(). ¿Cuál es más lento conforme crece el array?</p></div>
+    <div class="milestone"><span>🎯 Hito: Con estructuras de datos y algoritmos puedes pasar entrevistas técnicas en empresas de tecnología.</span></div>
+  </div>
+</div></div>
+  </div>
+</div></div>
+</section>
+<section class="phase" id="p5" data-accent="#34d399">
+  <div class="phase-banner" style="--accent:#34d399;--bg:#0e1a0e">
+    <div class="phase-banner-inner">
+      <div class="phase-meta">
+        <span class="phase-number">Fase 5</span>
+        <span class="phase-weeks-badge">Semanas 45–56</span>
+        <span class="salary-badge">💰 $30,000–$60,000 MXN/mes</span>
+        <span class="freelance-badge">🎯 Freelance: Servicios de infraestructura y mantenimiento recurrente</span>
+      </div>
+      <div class="phase-emoji">🚀</div>
+      <h2 class="phase-title">DevOps — del código a producción</h2>
+      <p class="phase-subtitle">Cómo llega tu código a millones de usuarios</p>
+      <p class="phase-tagline">Tu código merece vivir en el mundo real</p>
+      <p class="phase-description">DevOps es la disciplina que une el desarrollo de software con la operación de servidores. Los ingenieros DevOps se aseguran de que el código llegue a producción de forma rápida, confiable y segura. Es una de las especialidades mejor pagadas en tecnología.</p>
+      <div class="phase-stats">
+        <span>3 módulos</span>
+        <span>·</span>
+        <span>3 temas</span>
+        <div class="phase-progress-bar"><div class="phase-progress-fill" id="prog-p5" style="width:0%;background:#34d399"></div></div>
+        <span class="phase-pct" id="pct-p5">0%</span>
+      </div>
+    </div>
+  </div>
+  <div class="modules-list">
+<div class="module" id="m5-1">
+  <button class="module-header" onclick="toggleModule('m5-1')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 45–47</span>
+      <span class="module-title">Linux y la terminal</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m5-1">
+    <p class="module-overview">El 96% de los servidores del mundo corren Linux. La terminal es la interfaz de texto para controlar esos servidores. Aprender Linux y la terminal es como aprender a manejar — una vez que lo sabes, todo lo demás se vuelve más fácil.</p>
+    <div class="topics-list">
+<div class="topic" id="t5-1-1">
+  <button class="topic-header" onclick="toggleTopic('t5-1-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t5-1-1')" title="Marcar como completado">
+      <span class="topic-title">Comandos esenciales de Linux</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t5-1-1">
+    <div class="topic-explanation">
+      <p>La terminal de Linux parece intimidante al principio — solo texto, sin botones, sin íconos. Pero los comandos básicos son lógicos y consistentes. ls lista archivos, cd cambia de directorio, mkdir crea carpetas, rm elimina archivos, cp copia, mv mueve o renombra. Con 20 comandos manejas el 90% de las situaciones cotidianas.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>La terminal es como un control de voz muy preciso para tu computadora. En lugar de hacer click en íconos, le dices exactamente qué hacer con palabras. Es más eficiente una vez que aprendes los comandos.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=4_ub6614dwY" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Linux desde cero para principiantes en español</span>
+    </a>
+    <a href="https://linuxjourney.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Linux Journey — aprende Linux de forma interactiva</span>
+    </a>
+    <a href="https://linuxcommand.org/tlcl.php" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>The Linux Command Line — libro gratuito en inglés</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Instala WSL2 en Windows (o usa una Mac/Linux directamente). Completa los siguientes retos en terminal: navega el sistema de archivos, crea una estructura de carpetas para un proyecto, edita un archivo con nano, y configura SSH para conectarte a un servidor.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m5-2">
+  <button class="module-header" onclick="toggleModule('m5-2')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 48–50</span>
+      <span class="module-title">Docker — empaqueta todo</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m5-2">
+    <p class="module-overview">Docker resuelve el problema de 'en mi máquina funciona'. Empaqueta tu aplicación con todo lo que necesita para correr — código, dependencias, configuración — en un contenedor que funciona igual en cualquier computadora o servidor.</p>
+    <div class="topics-list">
+<div class="topic" id="t5-2-1">
+  <button class="topic-header" onclick="toggleTopic('t5-2-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t5-2-1')" title="Marcar como completado">
+      <span class="topic-title">Contenedores y Docker</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t5-2-1">
+    <div class="topic-explanation">
+      <p>Un contenedor Docker es como una caja sellada que tiene todo lo que tu aplicación necesita para funcionar: el código, la versión correcta de Node.js, las librerías, las variables de entorno. Esa caja funciona igual en tu laptop, en la computadora de tu colega, y en el servidor de producción. Elimina el problema de versiones y dependencias incompatibles.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Docker es como los contenedores de barco estandarizados. Antes de ellos, cada mercancía necesitaba manejo especial. Con los contenedores estandarizados, cualquier barco, tren o camión puede transportar cualquier carga sin modificaciones. Tu app es la mercancía, Docker es el contenedor.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=CV_Uf3Dq-EU" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Docker desde cero en español — tutorial completo</span>
+    </a>
+    <a href="https://docs.docker.com/get-started/overview/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Docker — documentación oficial en español</span>
+    </a>
+    <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Docker Desktop — instálalo gratis</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Dockeriza tu API de Express + PostgreSQL del módulo anterior. Crea un Dockerfile para la API y un docker-compose.yml que levante la API y la base de datos con un solo comando: docker-compose up.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m5-3">
+  <button class="module-header" onclick="toggleModule('m5-3')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 51–53</span>
+      <span class="module-title">CI/CD y despliegue automático</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m5-3">
+    <p class="module-overview">CI/CD (Continuous Integration / Continuous Deployment) automatiza el proceso de llevar código nuevo a producción. Cada vez que subes código a GitHub, una serie de pasos automáticos verifica que funciona y lo despliega al servidor sin intervención manual.</p>
+    <div class="topics-list">
+<div class="topic" id="t5-3-1">
+  <button class="topic-header" onclick="toggleTopic('t5-3-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t5-3-1')" title="Marcar como completado">
+      <span class="topic-title">GitHub Actions — automatiza todo</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t5-3-1">
+    <div class="topic-explanation">
+      <p>GitHub Actions te permite definir 'workflows' — series de pasos que se ejecutan automáticamente cuando pasa algo en tu repositorio (como subir código nuevo). Ejemplo: cada vez que alguien hace push a main, automáticamente se corren las pruebas, si pasan se construye la imagen Docker, y si eso funciona se despliega al servidor. Todo sin que nadie tenga que hacer nada manualmente.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>GitHub Actions es como tener un asistente que sigue un checklist exacto cada vez que terminas algo: revisa que esté bien, empaca el producto, y lo envía al cliente. Automático, consistente, sin errores humanos.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=sIhm4YOMK6Q" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>GitHub Actions desde cero en español</span>
+    </a>
+    <a href="https://docs.github.com/es/actions" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>GitHub Actions — documentación oficial</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Crea un workflow de GitHub Actions para tu proyecto: cuando hagas push a main, automáticamente se corren las pruebas básicas (que el servidor responda) y si pasan, se despliega a Render o Railway.</p></div>
+    <div class="milestone"><span>🎯 Hito: Con DevOps básico puedes conseguir trabajo como Junior DevOps Engineer o SRE con salarios desde $30,000 MXN/mes.</span></div>
+  </div>
+</div></div>
+  </div>
+</div></div>
+</section>
+<section class="phase" id="p6" data-accent="#f87171">
+  <div class="phase-banner" style="--accent:#f87171;--bg:#1a0a0a">
+    <div class="phase-banner-inner">
+      <div class="phase-meta">
+        <span class="phase-number">Fase 6</span>
+        <span class="phase-weeks-badge">Semanas 57–64</span>
+        <span class="salary-badge">💰 $35,000–$70,000 MXN/mes</span>
+        <span class="freelance-badge">🎯 Freelance: Auditorías de seguridad: $15,000–$50,000 MXN</span>
+      </div>
+      <div class="phase-emoji">🔐</div>
+      <h2 class="phase-title">Ciberseguridad</h2>
+      <p class="phase-subtitle">Protege lo que construyes</p>
+      <p class="phase-tagline">El hacker ético más valioso es el que construye</p>
+      <p class="phase-description">La ciberseguridad es la disciplina de proteger sistemas, redes y datos de ataques. Es una de las áreas con más demanda y menos oferta de profesionales en el mundo. Los developers que entienden seguridad son los más valiosos del mercado.</p>
+      <div class="phase-stats">
+        <span>2 módulos</span>
+        <span>·</span>
+        <span>2 temas</span>
+        <div class="phase-progress-bar"><div class="phase-progress-fill" id="prog-p6" style="width:0%;background:#f87171"></div></div>
+        <span class="phase-pct" id="pct-p6">0%</span>
+      </div>
+    </div>
+  </div>
+  <div class="modules-list">
+<div class="module" id="m6-1">
+  <button class="module-header" onclick="toggleModule('m6-1')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 57–59</span>
+      <span class="module-title">Fundamentos de seguridad web</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m6-1">
+    <p class="module-overview">La seguridad comienza entendiendo cómo atacan los hackers. No para hacer daño — para saber cómo proteger lo que construyes.</p>
+    <div class="topics-list">
+<div class="topic" id="t6-1-1">
+  <button class="topic-header" onclick="toggleTopic('t6-1-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t6-1-1')" title="Marcar como completado">
+      <span class="topic-title">Los ataques más comunes</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t6-1-1">
+    <div class="topic-explanation">
+      <p>Los ataques web más frecuentes son: SQL Injection (inyectar código malicioso en formularios para extraer datos de la base de datos), XSS (Cross-Site Scripting, inyectar JavaScript malicioso que roba cookies o datos), CSRF (hacer que un usuario autenticado ejecute acciones sin saberlo), y ataques de fuerza bruta (probar miles de contraseñas hasta encontrar la correcta). Entender estos ataques te permite diseñar defensas específicas.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Es como aprender las técnicas más comunes de los ladrones para saber cómo proteger tu casa. No necesitas ser ladrón — necesitas entender cómo piensan para anticiparte.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>OWASP Top 10 — los 10 ataques más críticos</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=4E0GHLT3FcM" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Ciberseguridad desde cero en español</span>
+    </a>
+    <a href="https://tryhackme.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#10b981">
+      <span class="pill-icon">🎓</span>
+      <span>TryHackMe — aprende hacking ético de forma práctica</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Completa el camino 'Pre-Security' gratuito en TryHackMe. Documenta los 3 conceptos que más te sorprendieron y cómo los aplicarías para proteger una aplicación web.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m6-2">
+  <button class="module-header" onclick="toggleModule('m6-2')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 60–62</span>
+      <span class="module-title">Seguridad en aplicaciones web</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m6-2">
+    <p class="module-overview">Aprender a construir aplicaciones seguras desde el principio. Es más barato y fácil construir bien desde el inicio que parchear vulnerabilidades después.</p>
+    <div class="topics-list">
+<div class="topic" id="t6-2-1">
+  <button class="topic-header" onclick="toggleTopic('t6-2-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t6-2-1')" title="Marcar como completado">
+      <span class="topic-title">Autenticación y autorización segura</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t6-2-1">
+    <div class="topic-explanation">
+      <p>Autenticación es verificar quién eres (login). Autorización es verificar qué puedes hacer (permisos). La mayoría de brechas de seguridad vienen de implementar mal alguna de las dos. JWT (JSON Web Tokens) es el estándar moderno para autenticación en APIs. bcrypt es la forma correcta de guardar contraseñas (nunca en texto plano). HTTPS es obligatorio para cualquier sistema con login.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Autenticación es el guardia que verifica tu credencial a la entrada. Autorización es el sistema de acceso que define a qué partes del edificio puedes entrar con esa credencial. Necesitas ambos.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=7Q17ubqLfaM" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>JWT explicado desde cero</span>
+    </a>
+    <a href="https://auth0.com/blog/hashing-in-action-understanding-bcrypt/" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Autenticación segura con bcrypt — artículo técnico</span>
+    </a>
+    <a href="https://auth0.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Auth0 — autenticación lista en minutos</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Agrega autenticación segura a tu API de Express: registro con contraseña hasheada con bcrypt, login que devuelve un JWT, y una ruta protegida que solo funciona con el JWT válido.</p></div>
+    <div class="milestone"><span>🎯 Hito: Con conocimientos de seguridad puedes hacer auditorías de seguridad para PyMEs como servicio freelance, o conseguir trabajo como Security Engineer.</span></div>
+  </div>
+</div></div>
+  </div>
+</div></div>
+</section>
+<section class="phase" id="p7" data-accent="#818cf8">
+  <div class="phase-banner" style="--accent:#818cf8;--bg:#0d0d1a">
+    <div class="phase-banner-inner">
+      <div class="phase-meta">
+        <span class="phase-number">Fase 7</span>
+        <span class="phase-weeks-badge">Semanas 65–72</span>
+        <span class="salary-badge">💰 Tú decides tu precio</span>
+        <span class="freelance-badge">🎯 Freelance: Tú decides tu precio</span>
+      </div>
+      <div class="phase-emoji">💼</div>
+      <h2 class="phase-title">Tu carrera profesional</h2>
+      <p class="phase-subtitle">Consigue clientes o trabajo — tienes las herramientas</p>
+      <p class="phase-tagline">El código era el medio — esto es el fin</p>
+      <p class="phase-description">Saber programar es la mitad. La otra mitad es saber conseguir clientes o trabajo. Esta fase cubre portafolios, LinkedIn, entrevistas técnicas, cómo hablar con clientes, cómo hacer propuestas, y cómo construir una reputación en el mercado.</p>
+      <div class="phase-stats">
+        <span>3 módulos</span>
+        <span>·</span>
+        <span>4 temas</span>
+        <div class="phase-progress-bar"><div class="phase-progress-fill" id="prog-p7" style="width:0%;background:#818cf8"></div></div>
+        <span class="phase-pct" id="pct-p7">0%</span>
+      </div>
+    </div>
+  </div>
+  <div class="modules-list">
+<div class="module" id="m7-1">
+  <button class="module-header" onclick="toggleModule('m7-1')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 65–67</span>
+      <span class="module-title">Tu portafolio y marca personal</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m7-1">
+    <p class="module-overview">Tu portafolio es tu carta de presentación. Para freelancers, es lo que convence al cliente de contratarte. Para empleados, es lo que convence al reclutador de llamarte. Un portafolio con 3 proyectos reales vale más que un CV con 10 empleos.</p>
+    <div class="topics-list">
+<div class="topic" id="t7-1-1">
+  <button class="topic-header" onclick="toggleTopic('t7-1-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t7-1-1')" title="Marcar como completado">
+      <span class="topic-title">Construir un portafolio que convierte</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t7-1-1">
+    <div class="topic-explanation">
+      <p>Un portafolio efectivo no muestra todo lo que sabes — muestra el trabajo más relevante para el cliente o empresa que quieres atraer. Cada proyecto debe tener: el problema que resolvía, la solución que construiste, las tecnologías que usaste, el resultado medible (si lo hay), y un link al sitio en vivo y al código en GitHub. La calidad sobre la cantidad siempre.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Tu portafolio es como el menú de un restaurante — no pones todos los platillos que sabes hacer, pones los mejores 5-8 que reflejan tu cocina. El cliente decide basado en esos ejemplos.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=oC483DTjRXU" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Cómo hacer un portafolio de desarrollador</span>
+    </a>
+    <a href="https://www.hostinger.mx/tutoriales/portafolio-web" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>50 ejemplos de portafolios impresionantes</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Construye tu portafolio final con los mejores 4 proyectos de este plan de estudio. Despliégalo en Vercel con dominio propio (tuNombre.dev). Compártelo en LinkedIn con una descripción de tu proceso de aprendizaje.</p></div>
+    
+  </div>
+</div>
+<div class="topic" id="t7-1-2">
+  <button class="topic-header" onclick="toggleTopic('t7-1-2')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t7-1-2')" title="Marcar como completado">
+      <span class="topic-title">LinkedIn y presencia digital</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t7-1-2">
+    <div class="topic-explanation">
+      <p>LinkedIn es donde los reclutadores buscan desarrolladores. Un perfil optimizado con palabras clave técnicas, proyectos visibles, y contenido consistente atrae oportunidades sin que tengas que buscarlas activamente. Publicar sobre tu proceso de aprendizaje ('aprendí X, construí Y, me costó Z') construye audiencia y credibilidad al mismo tiempo.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>LinkedIn es como un aparador de una tienda en una calle concurrida — si el aparador está vacío o desactualizado, la gente no entra. Si muestra exactamente lo que la gente busca, entran solos.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.linkedin.com/help/linkedin/answer/a548441" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Guía de LinkedIn para desarrolladores — cómo optimizar tu perfil</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=SG5Sb5WTV_g" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Cómo conseguir trabajo como dev con LinkedIn</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Optimiza tu perfil de LinkedIn: foto profesional, headline con tus tecnologías principales, 'Acerca de' que describe lo que construyes y para quién, y agrega los 4 proyectos de tu portafolio en la sección de proyectos.</p></div>
+    
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m7-2">
+  <button class="module-header" onclick="toggleModule('m7-2')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 68–70</span>
+      <span class="module-title">Cómo conseguir tus primeros clientes</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m7-2">
+    <p class="module-overview">El primer cliente siempre es el más difícil. Pero hay estrategias específicas que funcionan para developers freelance sin experiencia previa.</p>
+    <div class="topics-list">
+<div class="topic" id="t7-2-1">
+  <button class="topic-header" onclick="toggleTopic('t7-2-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t7-2-1')" title="Marcar como completado">
+      <span class="topic-title">Cómo hablar con una agencia y qué preguntar</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t7-2-1">
+    <div class="topic-explanation">
+      <p>Cuando un cliente potencial te contacta, la primera reunión no es para vender — es para entender. Pregunta: ¿Qué problema estás tratando de resolver? ¿Quién es tu cliente ideal? ¿Tienes un sitio existente o es desde cero? ¿Cuál es tu presupuesto aproximado? ¿Para cuándo lo necesitas? Con esas respuestas puedes hacer una propuesta relevante, no genérica.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Es como un médico que primero escucha los síntomas antes de recetar. Un doctor que receta sin escuchar no genera confianza. Un freelancer que propone sin entender tampoco.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://www.youtube.com/watch?v=6HmXVE8nqyY" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Cómo conseguir tu primer cliente freelance</span>
+    </a>
+    <a href="https://www.toptal.com/freelance/freelance-developer-pricing-guide" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#f59e0b">
+      <span class="pill-icon">📰</span>
+      <span>Guía de precios para freelancers de desarrollo web</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Haz una lista de 10 negocios locales que no tienen sitio web o tienen uno muy malo. Contáctalos con un mensaje corto y directo ofreciendo una auditoría gratuita de su presencia digital. Documenta las respuestas.</p></div>
+    <div class="milestone"><span>🎯 Hito: Tu primer cliente pagando. Puede ser pequeño — lo importante es el primero.</span></div>
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="module" id="m7-3">
+  <button class="module-header" onclick="toggleModule('m7-3')">
+    <div class="module-left">
+      <span class="module-weeks">Sem 71–72</span>
+      <span class="module-title">Preparación para entrevistas técnicas</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="module-body" id="mbody-m7-3">
+    <p class="module-overview">Las entrevistas técnicas tienen formato específico. Saber programar no es suficiente — necesitas saber cómo demostrar que sabes bajo presión y en tiempo real.</p>
+    <div class="topics-list">
+<div class="topic" id="t7-3-1">
+  <button class="topic-header" onclick="toggleTopic('t7-3-1')">
+    <div class="topic-left">
+      <input type="checkbox" class="topic-check" onclick="event.stopPropagation();toggleCheck(this,'t7-3-1')" title="Marcar como completado">
+      <span class="topic-title">El proceso de entrevistas en empresas tech</span>
+    </div>
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+  <div class="topic-body" id="body-t7-3-1">
+    <div class="topic-explanation">
+      <p>Las entrevistas técnicas típicamente tienen 4 etapas: screening de HR (preguntas de comportamiento y fit cultural), prueba técnica en casa (un proyecto pequeño para hacer en 3-7 días), entrevista técnica en vivo (resolver algoritmos o problemas de código en tiempo real con el equipo), y entrevista final con el líder o gerente. Cada etapa elimina candidatos — prepararte para cada una es diferente.</p>
+      <div class="analogy"><span class="analogy-label">💡 Analogía</span><p>Es como el proceso de selección de un equipo deportivo: primero ven si tienes la actitud correcta, luego si tienes las habilidades físicas, luego si puedes usarlas bajo presión en un partido real, y finalmente si encajas con el equipo.</p></div>
+    </div>
+    <div class="resources-section"><h5>Recursos</h5><div class="pills-grid">
+    <a href="https://leetcode.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>LeetCode — practica algoritmos para entrevistas</span>
+    </a>
+    <a href="https://glassdoor.com" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#6366f1">
+      <span class="pill-icon">🔧</span>
+      <span>Glassdoor — ve qué preguntan en cada empresa</span>
+    </a>
+    <a href="https://www.youtube.com/watch?v=1qw5ITr3k9E" target="_blank" rel="noopener" class="resource-pill" style="--pill-color:#ef4444">
+      <span class="pill-icon">▶</span>
+      <span>Cómo prepararte para entrevistas técnicas</span>
+    </a></div></div>
+    <div class="miniproject"><div class="miniproject-header"><span>🛠️</span><strong>Mini-proyecto</strong></div><p>Haz 20 entrevistas simuladas usando Pramp (gratis) o con un amigo. Practica explicar tu razonamiento en voz alta mientras resuelves el problema — eso es lo que más valoran los entrevistadores.</p></div>
+    <div class="milestone"><span>🎯 Meta final: Tu primer empleo como desarrollador o tu primer proyecto freelance pagado. A partir de aquí, el camino es tuyo.</span></div>
+  </div>
+</div></div>
+  </div>
+</div></div>
+</section>
+  </div>
+  <div class="no-results" id="noResults">
+    <h3>Sin resultados</h3>
+    <p>Intenta con otro término — "Docker", "CSS", "React"</p>
+  </div>
+</main>
+
+<button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+<script>
+const TOTAL_TOPICS = 37;
+const checked = JSON.parse(localStorage.getItem('na-checked') || '{}');
+const openModules = new Set();
+const openTopics = new Set();
+
+// Init checkboxes from storage
+document.querySelectorAll('.topic-check').forEach(cb => {
+  const id = cb.closest('.topic').id;
+  if (checked[id]) { cb.checked = true; cb.closest('.topic').classList.add('completed'); }
+});
+updateProgress();
+
+function toggleModule(id) {
+  const el = document.getElementById(id);
+  const body = document.getElementById('mbody-' + id);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  el.classList.toggle('open', !isOpen);
+}
+
+function toggleTopic(id) {
+  const el = document.getElementById(id);
+  const body = document.getElementById('body-' + id);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  el.classList.toggle('open', !isOpen);
+}
+
+function toggleCheck(cb, id) {
+  const topic = document.getElementById(id);
+  topic.classList.toggle('completed', cb.checked);
+  checked[id] = cb.checked;
+  localStorage.setItem('na-checked', JSON.stringify(checked));
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = Object.keys(checked).length ? Object.values(checked).filter(Boolean).length : 0;
+  const pct = Math.round((total / TOTAL_TOPICS) * 100);
+  document.getElementById('globalPct').textContent = pct + '%';
+  document.getElementById('globalFill').style.width = pct + '%';
+
+  // Per phase
+  document.querySelectorAll('.phase').forEach(phase => {
+    const topics = phase.querySelectorAll('.topic');
+    const done = [...topics].filter(t => checked[t.id]).length;
+    const phasePct = topics.length ? Math.round((done / topics.length) * 100) : 0;
+    const fill = document.getElementById('prog-' + phase.id);
+    const pctEl = document.getElementById('pct-' + phase.id);
+    if (fill) fill.style.width = phasePct + '%';
+    if (pctEl) pctEl.textContent = phasePct + '%';
+    const dot = document.getElementById('dot-' + phase.id);
+    if (dot) {
+      dot.classList.toggle('started', done > 0 && done < topics.length);
+      dot.classList.toggle('complete', done === topics.length && topics.length > 0);
+    }
+  });
+}
+
+// Search
+function handleSearch(q) {
+  const term = q.toLowerCase().trim();
+  let anyVisible = false;
+  document.querySelectorAll('.phase').forEach(phase => {
+    let phaseVisible = false;
+    phase.querySelectorAll('.module').forEach(mod => {
+      let modVisible = false;
+      mod.querySelectorAll('.topic').forEach(topic => {
+        const text = topic.textContent.toLowerCase();
+        const match = !term || text.includes(term);
+        topic.classList.toggle('hidden', !match);
+        if (match) { modVisible = true; phaseVisible = true; anyVisible = true; }
+      });
+      mod.classList.toggle('hidden', !modVisible);
+      if (modVisible && term) {
+        document.getElementById('mbody-' + mod.id)?.classList.add('open');
+        mod.classList.add('open');
+      }
+    });
+    phase.style.display = phaseVisible ? '' : 'none';
+  });
+  document.getElementById('noResults').classList.toggle('visible', !anyVisible && !!term);
+}
+
+// Intersection observer for active nav
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.nav-phase').forEach(n => n.classList.remove('active'));
+      const nav = document.querySelector(`.nav-phase[data-id="${e.target.id}"]`);
+      if (nav) { nav.classList.add('active'); nav.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.phase').forEach(p => observer.observe(p));
+
+// Mobile
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+// Path filter (basic implementation)
+function setPath(path, btn) {
+  document.querySelectorAll('.path-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  // All phases visible for now — could be extended to filter by path tag
+}
+</script>
+</body>
+</html>

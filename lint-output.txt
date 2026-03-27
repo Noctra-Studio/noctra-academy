@@ -1,0 +1,216 @@
+
+> noctra-academy@0.1.0 lint
+> eslint
+
+
+/Users/manu/Documents/1.Projects/noctra-academy/middleware.ts
+  22:48  warning  'options' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/app/[locale]/(app)/dashboard/page.tsx
+  138:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  147:63  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  148:76  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  150:61  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/app/[locale]/(app)/learn/[path]/[phase]/page.tsx
+    7:18  warning  'LearningPath' is defined but never used                                                                             @typescript-eslint/no-unused-vars
+    7:32  warning  'Phase' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+    7:39  warning  'Module' is defined but never used                                                                                   @typescript-eslint/no-unused-vars
+    7:47  warning  'Topic' is defined but never used                                                                                    @typescript-eslint/no-unused-vars
+   37:38  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   40:42  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   41:44  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   50:54  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   56:11  error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+   58:11  error    Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+  109:24  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  135:37  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  135:42  warning  'mIdx' is defined but never used                                                                                     @typescript-eslint/no-unused-vars
+  137:40  error    Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/app/[locale]/(app)/learn/[path]/layout.tsx
+   2:10  warning  'createClient' is defined but never used   @typescript-eslint/no-unused-vars
+  15:9   warning  'user' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/app/[locale]/(auth)/login/page.tsx
+  4:10  warning  'createClient' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/app/[locale]/(onboarding)/onboarding/page.tsx
+  243:21  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+  282:61  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+  313:8   error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/app/[locale]/(onboarding)/onboarding/page.tsx:313:8
+  311 |   return (
+  312 |     <div className="min-h-screen bg-[#0a0d14] text-white flex flex-col relative selection:bg-accent/30 selection:text-white">
+> 313 |       <ProgressBanner />
+      |        ^^^^^^^^^^^^^^ This component is created during render
+  314 |
+  315 |       {/* Background elements */}
+  316 |       <div className="fixed inset-0 pointer-events-none">
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/app/[locale]/(onboarding)/onboarding/page.tsx:302:26
+  300 |   ];
+  301 |
+> 302 |   const ProgressBanner = () => (
+      |                          ^^^^^^^
+> 303 |     <div className="fixed top-0 left-0 w-full h-1 bg-[#141928] z-50">
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 304 |       <div
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 305 |         className="h-full bg-accent transition-all duration-700 ease-in-out shadow-[0_0_10px_rgba(16,185,129,0.5)]"
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 306 |         style={{ width: `${(step / 4) * 100}%` }}
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 307 |       />
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 308 |     </div>
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 309 |   );
+      | ^^^^ The component is created during render here
+  310 |
+  311 |   return (
+  312 |     <div className="min-h-screen bg-[#0a0d14] text-white flex flex-col relative selection:bg-accent/30 selection:text-white">  react-hooks/static-components
+  366:55  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+  370:61  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+  609:31  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/app/[locale]/layout.tsx
+  44:43  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/dashboard/AppSidebar.tsx
+   10:3   warning  'PanelLeftClose' is defined but never used  @typescript-eslint/no-unused-vars
+   11:3   warning  'PanelLeftOpen' is defined but never used   @typescript-eslint/no-unused-vars
+   12:3   warning  'Search' is defined but never used          @typescript-eslint/no-unused-vars
+  159:39  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+  166:34  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+  204:46  error    Unexpected any. Specify a different type    @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/dashboard/PathProgressCard.tsx
+  3:24  warning  'ChevronRight' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/dashboard/PathSelector.tsx
+  21:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/dashboard/RecentActivity.tsx
+  59:43  error  Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/dashboard/RecentActivity.tsx:59:43
+  57 |               numeric: "auto",
+  58 |             }).format(
+> 59 |               Math.ceil((date.getTime() - Date.now()) / (1000 * 60 * 60 * 24)),
+     |                                           ^^^^^^^^^^ Cannot call impure function
+  60 |               "day",
+  61 |             );
+  62 |  react-hooks/purity
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/dashboard/StatsGrid.tsx
+   4:3  warning  'CheckCircle2' is defined but never used  @typescript-eslint/no-unused-vars
+   5:3  warning  'Flame' is defined but never used         @typescript-eslint/no-unused-vars
+   6:3  warning  'Layers' is defined but never used        @typescript-eslint/no-unused-vars
+  23:9  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/dashboard/WelcomeBanner.tsx
+   3:10  warning  'Sparkles' is defined but never used      @typescript-eslint/no-unused-vars
+  87:50  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  88:40  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/layout/LocaleSwitcher.tsx
+  15:55  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/learn/AnalogyCard.tsx
+  30:13  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  30:23  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/learn/LearnSidebar.tsx
+    4:16  warning  'useRouter' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+    5:27  warning  'Settings' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+    7:10  warning  'ALL_PATHS' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+    8:10  warning  'clsx' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   33:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/learn/LearnSidebar.tsx:33:5
+  31 |   // Close menu on navigation
+  32 |   useEffect(() => {
+> 33 |     setIsMobileMenuOpen(false);
+     |     ^^^^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  34 |   }, [pathname]);
+  35 |
+  36 |   const filteredPhases = useMemo(() => {  react-hooks/set-state-in-effect
+  174:45  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  180:65  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  424:45  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+  430:65  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/learn/MiniProjectCard.tsx
+  6:3  warning  'locale' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/learn/ResourcePills.tsx
+   5:3   warning  'Video' is defined but never used             @typescript-eslint/no-unused-vars
+   6:3   warning  'FileText' is defined but never used          @typescript-eslint/no-unused-vars
+   7:3   warning  'Globe' is defined but never used             @typescript-eslint/no-unused-vars
+   8:3   warning  'Book' is defined but never used              @typescript-eslint/no-unused-vars
+   9:3   warning  'PenTool' is defined but never used           @typescript-eslint/no-unused-vars
+  10:3   warning  'Linkedin' is defined but never used          @typescript-eslint/no-unused-vars
+  15:34  error    Unexpected any. Specify a different type      @typescript-eslint/no-explicit-any
+  55:3   warning  'locale' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  62:9   warning  'getIcon' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  62:20  warning  'type' is defined but never used              @typescript-eslint/no-unused-vars
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/learn/TopicCard.tsx
+   5:3   warning  'ExternalLink' is defined but never used  @typescript-eslint/no-unused-vars
+   6:3   warning  'Video' is defined but never used         @typescript-eslint/no-unused-vars
+   7:3   warning  'FileText' is defined but never used      @typescript-eslint/no-unused-vars
+   8:3   warning  'Globe' is defined but never used         @typescript-eslint/no-unused-vars
+   9:3   warning  'Book' is defined but never used          @typescript-eslint/no-unused-vars
+  10:3   warning  'PenTool' is defined but never used       @typescript-eslint/no-unused-vars
+  11:3   warning  'Linkedin' is defined but never used      @typescript-eslint/no-unused-vars
+  12:3   warning  'Wrench' is defined but never used        @typescript-eslint/no-unused-vars
+  13:3   warning  'Loader2' is defined but never used       @typescript-eslint/no-unused-vars
+  15:17  warning  'Resource' is defined but never used      @typescript-eslint/no-unused-vars
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/learn/TopicNavigation.tsx
+   5:10  warning  'clsx' is defined but never used          @typescript-eslint/no-unused-vars
+  26:72  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  42:72  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/learn/TopicViewer.tsx
+  34:3   error  Do not assign to the variable `module`. See: https://nextjs.org/docs/messages/no-assign-module-variable  @next/next/no-assign-module-variable
+  43:27  error  Unexpected any. Specify a different type                                                                 @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/ui/ProgressRing.tsx
+  2:10  warning  'cn' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/ui/badge.tsx
+  65:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/ui/button.tsx
+  72:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/ui/card.tsx
+  12:3  error  Use "@ts-expect-error" instead of "@ts-ignore", as "@ts-ignore" will do nothing if the following line is error-free  @typescript-eslint/ban-ts-comment
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/components/ui/skeleton.tsx
+  22:17  error  Component definition is missing display name  react/display-name
+  26:19  error  Component definition is missing display name  react/display-name
+  30:16  error  Component definition is missing display name  react/display-name
+  45:17  error  Component definition is missing display name  react/display-name
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/i18n/request.ts
+  7:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/manu/Documents/1.Projects/noctra-academy/src/lib/supabase/middleware-client.ts
+  20:48  warning  'options' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 93 problems (49 errors, 44 warnings)
+

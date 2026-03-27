@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "siteName": "Noctra Academy",
+    "siteDescription": "A free invitation-only platform for learning programming, AI, cloud and more"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "learn": "Learn",
+    "paths": "Paths",
+    "logout": "Logout",
+    "backToDashboard": "Back to Dashboard",
+    "navigationTitle": "Navigation",
+    "globalProgress": "Global Progress",
+    "compact": "Compact"
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Continue your private learning route",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "••••••••",
+      "submitButton": "Sign In",
+      "loadingButton": "Verifying...",
+      "noAccount": "There is no public signup. If you need access, contact your instructor or Noctra Studio.",
+      "errors": {
+        "invalidCredentials": "Invalid email or password",
+        "userNotFound": "No account found with this email",
+        "networkError": "Connection error. Please try again.",
+        "generic": "Something went wrong. Please try again."
+      }
+    }
+  },
+  "dashboard": {
+    "meta": {
+      "title": "Dashboard"
+    },
+    "banner": {
+      "greeting": "Welcome back, {name}! 👋",
+      "streak": "Streak: {count} days",
+      "rank": {
+        "beginner": "Rank: Novice",
+        "intermediate": "Rank: Intermediate",
+        "advanced": "Rank: Expert"
+      },
+      "motivation": "You're close to completing your first project. Today is a great day to master flex layouts."
+    },
+    "stats": {
+      "completedTopics": "Topics completed",
+      "hoursLearned": "Hours learned",
+      "activeDays": "Active days",
+      "pathsStarted": "Paths started",
+      "currentStreak": "Current streak",
+      "globalRank": "Global rank",
+      "days": "{count, plural, one {# day} other {# days}}"
+    },
+    "progress": {
+      "title": "Your progress",
+      "activePaths": "{count} active",
+      "notStarted": "Not started",
+      "inProgress": "In progress",
+      "completed": "Completed",
+      "topicsCount": "{completed} of {total} topics",
+      "continueButton": "Continue",
+      "startButton": "Start",
+      "resumeButton": "Continue learning",
+      "exploreMore": "Haven't decided where to start yet?",
+      "exploreSubtitle": "Choose one of the recommended paths below to start."
+    },
+    "recentActivity": {
+      "title": "Recent Activity",
+      "empty": "No topics completed yet. Start today!",
+      "completedTopic": "Completed: {topicTitle}",
+      "timeAgo": {
+        "justNow": "Just now",
+        "minutesAgo": "{count} min ago",
+        "hoursAgo": "{count}h ago",
+        "daysAgo": "{count} days ago"
+      }
+    },
+    "paths": {
+      "web": {
+        "title": "Web Development",
+        "subtitle": "HTML → React → Full Stack"
+      },
+      "pythonLinux": {
+        "title": "Python & Linux",
+        "subtitle": "Terminal → Python → Automation"
+      },
+      "aiEngineering": {
+        "title": "AI Engineering",
+        "subtitle": "LLMs → RAG → Agents → MCP"
+      },
+      "englishDev": {
+        "title": "English for Devs",
+        "subtitle": "Vocabulary → Reading → Speaking"
+      }
+    }
+  },
+  "learn": {
+    "sidebar": {
+      "searchPlaceholder": "Search topic...",
+      "searchNoResults": "No results for \"{query}\"",
+      "globalProgress": "Global Progress",
+      "pathProgress": "Progress in {pathName}",
+      "collapseAll": "Collapse all",
+      "expandAll": "Expand all"
+    },
+    "topic": {
+      "markComplete": "Mark as completed",
+      "markIncomplete": "Mark as incomplete",
+      "completed": "Completed!",
+      "difficulty": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+      },
+      "analogy": "Analogy",
+      "resources": "Resources",
+      "miniproject": "Mini-project",
+      "milestone": "Milestone reached",
+      "navigation": {
+        "previous": "Previous topic",
+        "next": "Next topic",
+        "nextPhase": "Next phase",
+        "allDone": "You've completed all topics in this phase!"
+      },
+      "resourceBadges": {
+        "free": "FREE",
+        "video": "Video",
+        "article": "Article",
+        "course": "Course",
+        "tool": "Tool",
+        "book": "Book"
+      }
+    },
+    "phase": {
+      "modules": "{count, plural, one {# module} other {# modules}}",
+      "topics": "{count, plural, one {# topic} other {# topics}}",
+      "startPhase": "Start phase",
+      "continuePhase": "Continue phase",
+      "completePhase": "Phase completed ✓",
+      "salary": "Estimated salary: {range}",
+      "freelance": "Freelance: {range}"
+    },
+    "path": {
+      "overview": "Overview",
+      "phases": "Phases",
+      "startPath": "Start path",
+      "continuePath": "Continue where I left off",
+      "totalWeeks": "{count} weeks",
+      "totalTopics": "{count} topics"
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "back": "Go back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "open": "Open",
+    "new": "New",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "onboarding": {
+    "steps": {
+      "level": "Level",
+      "summary": "Plan",
+      "customize": "Pace",
+      "completion": "Done"
+    },
+    "level": {
+      "title": "Let's verify your level",
+      "subtitle": "To make sure this path is the ideal one for you.",
+      "beginnerCard": {
+        "title": "I'm a Beginner",
+        "description": "I have no previous experience in programming or web development."
+      },
+      "intermediateCard": {
+        "title": "I already know how to code",
+        "description": "I have experience with code and want to specialize in DevOps + AI Engineering.",
+        "badge": "DevOps · AI · Cloud · K8s"
+      },
+      "confirmButton": "Confirm and view my plan"
+    },
+    "summary": {
+      "title": "Your path to {path}",
+      "subtitle": "{subtitle}",
+      "phaseCount": "{count} Phases",
+      "moduleCount": "{count} Modules",
+      "topicsCount": "{count} Topics",
+      "continueButton": "Customize my pace"
+    },
+    "customize": {
+      "title": "How much time can you dedicate?",
+      "subtitle": "We'll calculate your estimated graduation date based on your availability.",
+      "hoursLabel": "Hours per week",
+      "estimationBox": {
+        "title": "Your estimation",
+        "totalWeeks": "{count} weeks of study",
+        "readyDate": "Ready to work: {date}",
+        "intensity": {
+          "low": "Relaxed pace",
+          "medium": "Steady pace",
+          "high": "Intensive pace"
+        }
+      },
+      "startButton": "Save and start my path"
+    },
+    "survey": {
+      "title": "Tell us a bit more about yourself",
+      "subtitle": "We want to customize your experience based on your current profile.",
+      "role": {
+        "title": "Your current professional role",
+        "options": {
+          "frontend": "Frontend Developer",
+          "backend": "Backend Developer",
+          "fullstack": "Full Stack Developer",
+          "other": "Other / Looking for first job"
+        }
+      },
+      "tech": {
+        "title": "What technologies do you master?",
+        "subtitle": "Select the ones you currently use",
+        "options": {
+          "frontend": ["React", "Next.js", "Vue", "Angular", "Tailwind CSS", "TypeScript"],
+          "backend": ["Node.js", "Python", "Go", "Java", "PostgreSQL", "MongoDB", "Redis"],
+          "fullstack": ["MERN / PERN", "Next.js + Supabase", "T3 Stack", "Laravel", "Django", "Ruby on Rails"],
+          "otherTech": "Other technologies"
+        }
+      },
+      "objectives": {
+        "title": "What is your main goal?",
+        "subtitle": "Select all that apply",
+        "options": {
+          "devops": "Learn DevOps & SRE",
+          "ai": "Integrate AI in my projects",
+          "logic": "Improve my programming logic",
+          "architecture": "Architecture and Systems",
+          "cloud": "Master the Cloud (AWS/GCP/Azure)",
+          "career": "Boost my professional career"
+        }
+      },
+      "continueButton": "Continue to study pace"
+    }
+  }
+}
