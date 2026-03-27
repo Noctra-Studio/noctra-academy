@@ -66,6 +66,24 @@ export default function PublicNavbar({
     return () => window.removeEventListener("keydown", onEscape);
   }, [isOpen]);
 
+  React.useEffect(() => {
+    if (!isOpen) return;
+
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousBodyTouchAction = document.body.style.touchAction;
+
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.body.style.touchAction = "none";
+
+    return () => {
+      document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      document.body.style.touchAction = previousBodyTouchAction;
+    };
+  }, [isOpen]);
+
   const showChrome = isScrolled || isOpen;
 
   return (
@@ -154,7 +172,8 @@ export default function PublicNavbar({
             )}
           >
             <div className="overflow-hidden">
-              <div className="grid gap-10 border-t border-white/8 px-4 pb-8 pt-5 sm:px-8 lg:grid-cols-[1fr_320px] lg:px-10">
+              <div className="max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain border-t border-white/8 px-4 pb-[calc(var(--safe-bottom)+2rem)] pt-5 sm:max-h-[calc(100dvh-8.5rem)] sm:px-8 lg:max-h-none lg:overflow-visible lg:px-10">
+                <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
                 <nav className="grid gap-2">
                   {navigation.items.map((item, index) => (
                     <a
@@ -212,6 +231,7 @@ export default function PublicNavbar({
                     </Link>
                   </div>
                 </aside>
+                </div>
               </div>
             </div>
           </div>
