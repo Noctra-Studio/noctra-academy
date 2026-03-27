@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import {
   ArrowRight,
   BookMarked,
+  CalendarDays,
   BrainCircuit,
   CalendarClock,
   Goal,
@@ -10,19 +11,19 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { getUser } from "@/lib/auth/getUser";
 import { createClient } from "@/lib/supabase/server";
-import { ALL_PATHS, ALL_TOPICS_MAP } from "@/data";
+import { ALL_PATHS } from "@/data";
 import {
   calculateNoctraScore,
   calculateStreakFromDates,
   calculateStudyHours,
   getRankFromScore,
   getRankTheme,
+  type RankTheme,
 } from "@/lib/progression";
-import WelcomeBanner from "@/components/dashboard/WelcomeBanner";
+import ContinueCard from "@/components/dashboard/ContinueCard";
 import StatsGrid from "@/components/dashboard/StatsGrid";
 import PathProgressCard from "@/components/dashboard/PathProgressCard";
 import RecentActivity from "@/components/dashboard/RecentActivity";
-import PathSelector from "@/components/dashboard/PathSelector";
 
 type PathSummary = {
   id: string;
@@ -33,13 +34,54 @@ type PathSummary = {
   totalTopics: number;
   percentage: number;
   nextTopicTitle: string;
+  estimatedWeeks: number;
+  totalModules: number;
+  isStarted: boolean;
+  lastActivityAt: number | null;
   status: "not_started" | "in_progress" | "completed";
 };
+
+type DeadlineItem = {
+  id: string;
+  label: string;
+  hint: string;
+  date: Date;
+};
+
+const PATH_TRANSLATION_KEYS = {
+  web: {
+    title: "dashboard.paths.web.title",
+    subtitle: "dashboard.paths.web.subtitle",
+  },
+  "python-linux": {
+    title: "dashboard.paths.pythonLinux.title",
+    subtitle: "dashboard.paths.pythonLinux.subtitle",
+  },
+  "ai-engineering": {
+    title: "dashboard.paths.aiEngineering.title",
+    subtitle: "dashboard.paths.aiEngineering.subtitle",
+  },
+  "english-dev": {
+    title: "dashboard.paths.englishDev.title",
+    subtitle: "dashboard.paths.englishDev.subtitle",
+  },
+} as const;
 
 function addDays(base: Date, days: number) {
   const next = new Date(base);
   next.setDate(next.getDate() + days);
   return next;
+}
+
+function startOfDay(base: Date) {
+  const next = new Date(base);
+  next.setHours(0, 0, 0, 0);
+  return next;
+}
+
+function getDaysUntil(date: Date, today: Date) {
+  const diff = startOfDay(date).getTime() - today.getTime();
+  return Math.round(diff / (1000 * 60 * 60 * 24));
 }
 
 function formatDate(date: Date, locale: string) {
@@ -49,10 +91,13 @@ function formatDate(date: Date, locale: string) {
   }).format(date);
 }
 
-function getPathTranslationKey(pathId: string) {
-  return pathId.replace(/-([a-z])/g, (_, letter: string) =>
-    letter.toUpperCase(),
-  );
+function getStartOfWeek(base: Date) {
+  const next = new Date(base);
+  const day = next.getDay();
+  const diff = day === 0 ? -6 : 1 - day;
+  next.setDate(next.getDate() + diff);
+  next.setHours(0, 0, 0, 0);
+  return next;
 }
 
 export const generateMetadata = async ({
@@ -100,17 +145,31 @@ export default async function DashboardPage({
     .eq("user_id", user.id);
 
   const t = await getTranslations({ locale });
+  const pathActivityTimestamps = new Map<string, number>();
+
+  for (const topic of completedTopicsData || []) {
+    if (!topic.path_id || !topic.completed_at) continue;
+    const timestamp = new Date(topic.completed_at).getTime();
+    const previousTimestamp = pathActivityTimestamps.get(topic.path_id) ?? 0;
+
+    if (timestamp > previousTimestamp) {
+      pathActivityTimestamps.set(topic.path_id, timestamp);
+    }
+  }
+
+  for (const session of sessions || []) {
+    if (!session.path_id || !session.started_at) continue;
+    const timestamp = new Date(session.started_at).getTime();
+    const previousTimestamp = pathActivityTimestamps.get(session.path_id) ?? 0;
+
+    if (timestamp > previousTimestamp) {
+      pathActivityTimestamps.set(session.path_id, timestamp);
+    }
+  }
 
   const completedTopicIds = new Set(
     completedTopicsData?.map((topic) => topic.topic_id) || [],
   );
-
-  const sortedCompletedTopics = [...(completedTopicsData || [])].sort((a, b) => {
-    return (
-      new Date(b.completed_at || 0).getTime() -
-      new Date(a.completed_at || 0).getTime()
-    );
-  });
 
   const activityDates = [
     ...(completedTopicsData?.map((topic) => topic.completed_at).filter(Boolean) ||
@@ -143,38 +202,65 @@ export default async function DashboardPage({
     const pathTopics = path.phases.flatMap((phase) =>
       phase.modules.flatMap((module) => module.topics),
     );
+    const totalModules = path.phases.reduce(
+      (sum, phase) => sum + phase.modules.length,
+      0
+    );
     const completedInPath = pathTopics.filter((topic) =>
       completedTopicIds.has(topic.id),
     ).length;
     const percentage =
       pathTopics.length > 0 ? Math.round((completedInPath / pathTopics.length) * 100) : 0;
-    const transKey = getPathTranslationKey(path.id);
+    const translationKeys =
+      PATH_TRANSLATION_KEYS[path.id as keyof typeof PATH_TRANSLATION_KEYS] ||
+      PATH_TRANSLATION_KEYS.web;
     const nextTopic = pathTopics.find((topic) => !completedTopicIds.has(topic.id));
+    const isStarted = pathActivityTimestamps.has(path.id);
 
     let status: PathSummary["status"] = "not_started";
-    if (completedInPath > 0) status = "in_progress";
     if (completedInPath === pathTopics.length && pathTopics.length > 0) {
       status = "completed";
+    } else if (completedInPath > 0 || isStarted) {
+      status = "in_progress";
     }
 
     return {
       id: path.id,
-      title: t(`dashboard.paths.${transKey}.title` as any),
-      subtitle: t(`dashboard.paths.${transKey}.subtitle` as any),
+      title: t(translationKeys.title),
+      subtitle: t(translationKeys.subtitle),
       color: path.color,
       completedTopics: completedInPath,
       totalTopics: pathTopics.length,
       percentage,
       nextTopicTitle:
         nextTopic?.title || t("dashboard.progress.pathCompletedLabel"),
+      estimatedWeeks: path.totalWeeks,
+      totalModules,
+      isStarted,
+      lastActivityAt: pathActivityTimestamps.get(path.id) ?? null,
       status,
     };
-  }).sort((a, b) => b.percentage - a.percentage);
+  }).sort((a, b) => {
+    if (Number(b.isStarted) !== Number(a.isStarted)) {
+      return Number(b.isStarted) - Number(a.isStarted);
+    }
+
+    if ((b.lastActivityAt ?? 0) !== (a.lastActivityAt ?? 0)) {
+      return (b.lastActivityAt ?? 0) - (a.lastActivityAt ?? 0);
+    }
+
+    return b.percentage - a.percentage;
+  });
+
+  const featuredPathId = pathSummaries.find((path) => path.isStarted)?.id ?? null;
 
   const primaryPath =
-    pathSummaries.find((path) => path.completedTopics > 0) ||
+    pathSummaries.find((path) => path.id === featuredPathId) ||
     pathSummaries.find((path) => path.id === recommendedPathId) ||
     pathSummaries[0];
+  const featuredPath =
+    pathSummaries.find((path) => path.id === featuredPathId) || null;
+  const secondaryPaths = pathSummaries.filter((path) => path.id !== featuredPathId);
 
   const primaryPathData =
     ALL_PATHS.find((path) => path.id === primaryPath.id) || ALL_PATHS[0];
@@ -201,11 +287,6 @@ export default async function DashboardPage({
     0,
   );
 
-  const lastCompletedEntry = sortedCompletedTopics[0];
-  const lastCompletedTopic = lastCompletedEntry
-    ? ALL_TOPICS_MAP[lastCompletedEntry.topic_id]
-    : null;
-
   const weeklyHours = Math.max(profile?.weekly_hours || 4, 1);
   const weeklyTargetTopics = Math.max(1, Math.round(weeklyHours / 2));
   const pendingTopicsPrimary = Math.max(
@@ -217,12 +298,14 @@ export default async function DashboardPage({
     hoursLearned,
     streakDays: streak,
   });
-  const rankTheme = getRankTheme(profile?.rank_theme as any);
+  const rankTheme = getRankTheme(
+    profile?.rank_theme as RankTheme | null | undefined,
+  );
   const rank = getRankFromScore(score, rankTheme);
   const nextMilestone = rank.nextLevelScore;
-  const scoreProgress = rank.progress;
 
-  const today = new Date();
+  const today = startOfDay(new Date());
+  const startOfWeek = getStartOfWeek(today);
   const sprintReviewDate = addDays(today, 3);
   const phaseDeadline = addDays(
     today,
@@ -234,47 +317,70 @@ export default async function DashboardPage({
   );
 
   const averageGrade = null;
-  const activePaths = pathSummaries.filter((path) => path.completedTopics > 0).length;
+  const activePaths = pathSummaries.filter((path) => path.isStarted).length;
   const goalProgress = Math.min(
     100,
-    Math.round((primaryPath.completedTopics / primaryPath.totalTopics) * 100),
+    Math.round(
+      primaryPath.totalTopics > 0
+        ? (primaryPath.completedTopics / primaryPath.totalTopics) * 100
+        : 0,
+    ),
   );
-  return (
-    <div className="space-y-8 md:space-y-10">
-      <WelcomeBanner
-        userName={profile?.full_name}
-        streakDays={streak}
-        rankTitle={rank.title}
-        rankThemeLabel={t(`dashboard.rankTheme.options.${rank.theme}` as any)}
-        levelNumber={rank.level}
-        score={score}
-        scoreProgress={scoreProgress}
-        nextMilestone={nextMilestone}
-        averageGrade={averageGrade}
-        lastTopicTitle={
-          lastCompletedTopic?.title || t("dashboard.overview.lastTopicFallback")
+  const topicsCompletedThisWeek =
+    completedTopicsData?.filter((topic) => {
+      if (!topic.completed_at) return false;
+      return new Date(topic.completed_at).getTime() >= startOfWeek.getTime();
+    }).length || 0;
+  const nextStepHref = `/learn/${primaryPath.id}/${currentPhase?.id || primaryPathData.phases[0]?.id || ""}`;
+  const deadlineItems: DeadlineItem[] = [
+    nextTopic
+      ? {
+          id: "review",
+          label: t("dashboard.overview.deadlineSprintReview"),
+          hint: t("dashboard.overview.deadlineSprintReviewHint"),
+          date: sprintReviewDate,
         }
-        nextTopicTitle={nextTopic?.title || t("dashboard.overview.nextTopicFallback")}
-        weeklyHours={weeklyHours}
-        primaryPathTitle={primaryPath.title}
+      : null,
+    currentPhaseRemaining > 0
+      ? {
+          id: "phase",
+          label: t("dashboard.overview.deadlinePhase"),
+          hint: t("dashboard.overview.deadlinePhaseHint", {
+            phase: currentPhase?.title || primaryPath.title,
+          }),
+          date: phaseDeadline,
+        }
+      : null,
+    pendingTopicsPrimary > 0
+      ? {
+          id: "path",
+          label: t("dashboard.overview.deadlineGraduation"),
+          hint: t("dashboard.overview.deadlineGraduationHint", {
+            path: primaryPath.title,
+          }),
+          date: projectedFinish,
+        }
+      : null,
+  ].filter((item): item is DeadlineItem => item !== null)
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
+
+  return (
+    <div className="space-y-8 md:space-y-10 max-w-7xl mx-auto w-full">
+      <ContinueCard
+        continueHref={nextStepHref}
+        continuePathTitle={primaryPath.title}
+        continuePhaseTitle={currentPhase?.title || primaryPath.title}
+        weeklyTargetTopics={weeklyTargetTopics}
+        upcomingDeadlineLabel={deadlineItems[0] ? formatDate(deadlineItems[0].date, locale) : t("dashboard.overview.deadlinesEmpty")}
+        remainingTopics={pendingTopicsPrimary}
+        activePathProgress={goalProgress}
       />
 
-      <StatsGrid
-        stats={{
-          completedTopics: completedTopicIds.size,
-          hoursLearned,
-          streak,
-          activePaths,
-          weeklyHours,
-          averageGrade,
-        }}
-      />
-
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(320px,0.95fr)]">
-        <div className="space-y-6">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(320px,0.95fr)] xl:items-stretch">
+        <div className="min-w-0 xl:col-start-1 flex flex-col">
           <section
             id="practice"
-            className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+            className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] h-full">
             <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-primary)]">
@@ -291,14 +397,14 @@ export default async function DashboardPage({
               </div>
 
               <Link
-                href={`/learn/${primaryPath.id}` as any}
+                href={`/learn/${primaryPath.id}`}
                 className="inline-flex items-center gap-2 self-start rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-white transition hover:border-white/16 hover:bg-white/[0.08]">
                 <span>{t("dashboard.overview.goToPath")}</span>
                 <ArrowRight size={15} />
               </Link>
             </div>
 
-            <div className="mt-6 grid gap-4 lg:grid-cols-2">
+            <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:items-stretch">
               <article className="rounded-[26px] border border-cyan-400/12 bg-[linear-gradient(180deg,rgba(34,211,238,0.08),rgba(255,255,255,0.02))] p-5">
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-200">
@@ -355,184 +461,97 @@ export default async function DashboardPage({
               </article>
             </div>
           </section>
-
-          <section
-            id="goals"
-            className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-200">
-                <Goal size={18} />
-              </span>
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-primary)]">
-                  {t("dashboard.overview.goalsEyebrow")}
-                </p>
-                <h2 className="mt-1 text-2xl font-bold tracking-[-0.04em] text-white">
-                  {t("dashboard.overview.goalsTitle")}
-                </h2>
-              </div>
-            </div>
-
-            <div className="mt-6 grid gap-4 lg:grid-cols-3">
-              <article className="rounded-[24px] border border-white/8 bg-black/20 p-5">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
-                  {t("dashboard.overview.goalWeeklyTarget")}
-                </p>
-                <p className="mt-3 text-3xl font-black tracking-[-0.04em] text-white">
-                  {weeklyTargetTopics}
-                </p>
-                <p className="mt-2 text-sm leading-7 text-[var(--color-text-2)]">
-                  {t("dashboard.overview.goalWeeklyTargetHint")}
-                </p>
-              </article>
-
-              <article className="rounded-[24px] border border-white/8 bg-black/20 p-5">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
-                  {t("dashboard.overview.goalXp")}
-                </p>
-                <p className="mt-3 text-3xl font-black tracking-[-0.04em] text-white">
-                  {(nextMilestone - score).toLocaleString()}
-                </p>
-                <p className="mt-2 text-sm leading-7 text-[var(--color-text-2)]">
-                  {t("dashboard.overview.goalXpHint")}
-                </p>
-              </article>
-
-              <article className="rounded-[24px] border border-white/8 bg-black/20 p-5">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
-                  {t("dashboard.overview.goalProgress")}
-                </p>
-                <p className="mt-3 text-3xl font-black tracking-[-0.04em] text-white">
-                  {goalProgress}%
-                </p>
-                <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/[0.05]">
-                  <div
-                    className="h-full rounded-full bg-[linear-gradient(90deg,var(--color-primary),#38bdf8)]"
-                    style={{ width: `${goalProgress}%` }}
-                  />
-                </div>
-                <p className="mt-3 text-sm leading-7 text-[var(--color-text-2)]">
-                  {t("dashboard.overview.goalProgressHint")}
-                </p>
-              </article>
-            </div>
-          </section>
-
-          <section
-            id="progress"
-            className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-            <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-primary)]">
-                  {t("dashboard.progress.title")}
-                </p>
-                <h2 className="mt-2 text-2xl font-bold tracking-[-0.04em] text-white">
-                  {t("dashboard.overview.progressTitle")}
-                </h2>
-              </div>
-              <span className="text-xs text-[var(--color-text-3)]">
-                {t("dashboard.progress.activePaths", { count: activePaths })}
-              </span>
-            </div>
-
-            <div className="mt-6 grid gap-4 lg:grid-cols-2">
-              {pathSummaries.map((path) => (
-                <PathProgressCard
-                  key={path.id}
-                  id={path.id}
-                  title={path.title}
-                  subtitle={path.subtitle}
-                  color={path.color}
-                  percentage={path.percentage}
-                  completedTopics={path.completedTopics}
-                  totalTopics={path.totalTopics}
-                  nextTopicTitle={path.nextTopicTitle}
-                  status={path.status}
-                  locale={locale}
-                />
-              ))}
-            </div>
-          </section>
-
-          <section
-            id="paths"
-            className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-            <div className="mb-6">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-primary)]">
-                {t("dashboard.overview.pathsEyebrow")}
-              </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-[-0.04em] text-white">
-                {t("dashboard.overview.pathsTitle")}
-              </h2>
-              <p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--color-text-2)]">
-                {t("dashboard.overview.pathsSubtitle")}
-              </p>
-            </div>
-            <PathSelector />
-          </section>
         </div>
 
-        <div className="space-y-6">
-          <section
-            id="deadlines"
-            className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-400/20 bg-amber-400/10 text-amber-200">
-                <CalendarClock size={18} />
-              </span>
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-primary)]">
-                  {t("dashboard.overview.deadlinesEyebrow")}
-                </p>
-                <h2 className="mt-1 text-2xl font-bold tracking-[-0.04em] text-white">
-                  {t("dashboard.overview.deadlinesTitle")}
-                </h2>
+        <div className="xl:col-start-2 min-w-0">
+          <div className="xl:sticky xl:top-6">
+            <StatsGrid
+              layout="vertical"
+              stats={{
+                completedTopics: completedTopicIds.size,
+                hoursLearned,
+                streak,
+                activePaths,
+                weeklyHours,
+                averageGrade,
+              }}
+              ctas={{
+                startLearningHref: nextStepHref,
+                pathsHref: "/rutas",
+              }}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch">
+        <section
+          id="deadlines"
+          className="h-full rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] flex flex-col">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-400/20 bg-amber-400/10 text-amber-200">
+              <CalendarClock size={18} />
+            </span>
+            <div>
+              <h2 className="text-2xl font-bold tracking-[-0.04em] text-white">
+                {t("dashboard.overview.deadlinesEyebrow")}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-[var(--color-text-2)]">
+                {t("dashboard.overview.deadlinesTitle")}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex-1">
+            {deadlineItems.length > 0 ? (
+              <div className="relative mt-6 pl-4 before:absolute before:bottom-4 before:left-[1.4rem] before:top-4 before:w-px before:bg-white/8">
+                <div className="space-y-3">
+                  {deadlineItems.map((item) => {
+                    const daysUntil = getDaysUntil(item.date, today);
+                    const isPast = daysUntil < 0;
+                    const isUrgent = daysUntil >= 0 && daysUntil <= 3;
+                    const dateClassName = isPast
+                      ? "text-[var(--color-text-3)] line-through"
+                      : isUrgent
+                        ? "text-amber-300"
+                        : "text-white";
+
+                    return (
+                      <article
+                        key={item.id}
+                        className="relative rounded-[22px] border border-white/8 bg-black/20 px-4 py-3">
+                        <div className="flex items-start gap-3">
+                          <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[var(--color-surface-2)] text-[var(--color-text-2)] shadow-[0_0_0_6px_rgba(10,10,10,0.96)]">
+                            <CalendarDays size={15} />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-col gap-2">
+                              <span className="inline-flex w-fit rounded-full border border-white/8 bg-white/[0.03] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.22em] text-[var(--color-text-3)]">
+                                {item.label}
+                              </span>
+                              <p className={`text-lg font-bold tracking-[-0.03em] ${dateClassName}`}>
+                                {formatDate(item.date, locale)}
+                              </p>
+                            </div>
+                            <p className="mt-2 text-xs leading-6 text-[var(--color-text-2)]">
+                              {item.hint}
+                            </p>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="mt-6 rounded-[22px] border border-dashed border-white/10 bg-black/20 px-4 py-5 text-sm text-[var(--color-text-2)]">
+                {t("dashboard.overview.deadlinesEmpty")}
+              </div>
+            )}
+          </div>
+        </section>
 
-            <div className="mt-6 space-y-4">
-              <article className="rounded-[24px] border border-white/8 bg-black/20 p-5">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
-                  {t("dashboard.overview.deadlineSprintReview")}
-                </p>
-                <p className="mt-3 text-xl font-bold text-white">
-                  {formatDate(sprintReviewDate, locale)}
-                </p>
-                <p className="mt-2 text-sm leading-7 text-[var(--color-text-2)]">
-                  {t("dashboard.overview.deadlineSprintReviewHint")}
-                </p>
-              </article>
-
-              <article className="rounded-[24px] border border-white/8 bg-black/20 p-5">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
-                  {t("dashboard.overview.deadlinePhase")}
-                </p>
-                <p className="mt-3 text-xl font-bold text-white">
-                  {formatDate(phaseDeadline, locale)}
-                </p>
-                <p className="mt-2 text-sm leading-7 text-[var(--color-text-2)]">
-                  {t("dashboard.overview.deadlinePhaseHint", {
-                    phase: currentPhase?.title || primaryPath.title,
-                  })}
-                </p>
-              </article>
-
-              <article className="rounded-[24px] border border-white/8 bg-black/20 p-5">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
-                  {t("dashboard.overview.deadlineGraduation")}
-                </p>
-                <p className="mt-3 text-xl font-bold text-white">
-                  {formatDate(projectedFinish, locale)}
-                </p>
-                <p className="mt-2 text-sm leading-7 text-[var(--color-text-2)]">
-                  {t("dashboard.overview.deadlineGraduationHint", {
-                    path: primaryPath.title,
-                  })}
-                </p>
-              </article>
-            </div>
-          </section>
-
+        <div className="h-full flex flex-col">
           <RecentActivity
             activities={
               completedTopicsData?.slice(0, 8).map((topic) => ({
@@ -542,8 +561,143 @@ export default async function DashboardPage({
             }
             locale={locale}
           />
-
         </div>
+      </div>
+
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(320px,0.95fr)] xl:items-stretch">
+        <section
+          id="progress"
+          className="xl:col-start-1 min-w-0 rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] h-full">
+          <div id="paths" className="relative -top-24 block h-0 w-0" />
+          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-2xl font-bold tracking-[-0.04em] text-white">
+                {t("dashboard.progress.title")}
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-[var(--color-text-2)]">
+                {t("dashboard.progress.sectionSubtitle")}
+              </p>
+            </div>
+            <span className="text-xs text-[var(--color-text-3)]">
+              {t("dashboard.progress.activePaths", { count: activePaths })}
+            </span>
+          </div>
+
+          {featuredPath ? (
+            <div className="mt-6">
+              <PathProgressCard
+                id={featuredPath.id}
+                title={featuredPath.title}
+                subtitle={featuredPath.subtitle}
+                color={featuredPath.color}
+                percentage={featuredPath.percentage}
+                completedTopics={featuredPath.completedTopics}
+                totalTopics={featuredPath.totalTopics}
+                nextTopicTitle={featuredPath.nextTopicTitle}
+                estimatedWeeks={featuredPath.estimatedWeeks}
+                totalModules={featuredPath.totalModules}
+                status={featuredPath.status}
+                isActive
+                isStarted={featuredPath.isStarted}
+                locale={locale}
+              />
+            </div>
+          ) : null}
+
+          <div className="mt-4 grid gap-4 md:grid-cols-2 items-start">
+            {(featuredPath ? secondaryPaths : pathSummaries).slice(0, 2).map((path) => (
+              <PathProgressCard
+                key={path.id}
+                id={path.id}
+                title={path.title}
+                subtitle={path.subtitle}
+                color={path.color}
+                percentage={path.percentage}
+                completedTopics={path.completedTopics}
+                totalTopics={path.totalTopics}
+                nextTopicTitle={path.nextTopicTitle}
+                estimatedWeeks={path.estimatedWeeks}
+                totalModules={path.totalModules}
+                status={path.status}
+                isStarted={path.isStarted}
+                locale={locale}
+              />
+            ))}
+          </div>
+
+          {(featuredPath ? secondaryPaths : pathSummaries).length > 2 && (
+            <div className="mt-4 flex justify-center">
+              <Link
+                href="/rutas"
+                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/16 hover:bg-white/[0.08]">
+                Ver todas las rutas
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          )}
+        </section>
+
+        <section
+          id="goals"
+          className="xl:col-start-2 min-w-0 rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] h-full">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-200">
+              <Goal size={18} />
+            </span>
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-primary)]">
+                {t("dashboard.overview.goalsEyebrow")}
+              </p>
+              <h2 className="mt-1 text-2xl font-bold tracking-[-0.04em] text-white">
+                {t("dashboard.overview.goalsTitle")}
+              </h2>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            <article className="rounded-[24px] border border-white/8 bg-black/20 p-5">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
+                {t("dashboard.overview.goalWeeklyTarget")}
+              </p>
+              <p className="mt-3 text-3xl font-black tracking-[-0.04em] text-white">
+                {weeklyTargetTopics}
+              </p>
+              <p className="mt-2 text-sm leading-7 text-[var(--color-text-2)]">
+                {t("dashboard.overview.goalWeeklyTargetHint")}
+              </p>
+            </article>
+
+            <article className="rounded-[24px] border border-white/8 bg-black/20 p-5">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
+                {t("dashboard.overview.goalXp")}
+              </p>
+              <p className="mt-3 text-3xl font-black tracking-[-0.04em] text-white">
+                {(nextMilestone - score).toLocaleString()}
+              </p>
+              <p className="mt-2 text-sm leading-7 text-[var(--color-text-2)]">
+                {t("dashboard.overview.goalXpHint")}
+              </p>
+            </article>
+
+            <article className="rounded-[24px] border border-white/8 bg-black/20 p-5">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
+                {t("dashboard.overview.goalProgress")}
+              </p>
+              <p className="mt-3 text-3xl font-black tracking-[-0.04em] text-white">
+                {goalProgress}%
+              </p>
+              <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/[0.05]">
+                <div
+                  className="h-full rounded-full bg-[linear-gradient(90deg,var(--color-primary),#38bdf8)]"
+                  style={{ width: `${goalProgress}%` }}
+                />
+              </div>
+              <p className="mt-3 text-sm leading-7 text-[var(--color-text-2)]">
+                {t("dashboard.overview.goalProgressHint")}
+              </p>
+            </article>
+          </div>
+        </section>
       </div>
     </div>
   );

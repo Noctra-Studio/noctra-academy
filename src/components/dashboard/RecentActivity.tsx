@@ -17,7 +17,7 @@ export default function RecentActivity({
   const t = useTranslations("dashboard.recentActivity");
 
   return (
-    <section className="relative overflow-hidden rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+    <section className="relative overflow-hidden rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] h-full flex flex-col">
       <div className="absolute -right-10 top-0 h-28 w-28 rounded-full bg-[var(--color-primary-dim)] blur-3xl opacity-60" />
 
       <div className="relative flex items-center gap-3">
@@ -34,7 +34,7 @@ export default function RecentActivity({
         </div>
       </div>
 
-      <div className="relative mt-6 flex flex-col gap-3">
+      <div className="relative mt-6 flex flex-col gap-3 flex-1 justify-center">
         {activities.length === 0 ? (
           <div className="rounded-[24px] border border-dashed border-white/8 bg-black/20 px-5 py-10 text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-white/12 text-[var(--color-text-3)]">

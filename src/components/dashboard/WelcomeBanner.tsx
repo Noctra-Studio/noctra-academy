@@ -1,182 +1,122 @@
 "use client";
 
-import {
-  ArrowUpRight,
-  Clock3,
-  Flame,
-  Sparkles,
-  Trophy,
-} from "lucide-react";
+import { ArrowRight, CalendarClock, Sparkles, Target } from "lucide-react";
+import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
 
 export default function WelcomeBanner({
   userName,
-  streakDays = 0,
-  rankTitle,
-  rankThemeLabel,
-  levelNumber,
-  score,
-  scoreProgress,
-  nextMilestone,
-  averageGrade,
-  lastTopicTitle,
   nextTopicTitle,
-  weeklyHours,
-  primaryPathTitle,
+  pathTitle,
+  phaseTitle,
+  nextStepHref,
+  upcomingDeadlineLabel,
+  topicsCompletedThisWeek,
+  weeklyTargetTopics,
 }: {
   userName: string | null | undefined;
-  streakDays?: number;
-  rankTitle: string;
-  rankThemeLabel: string;
-  levelNumber: number;
-  score: number;
-  scoreProgress: number;
-  nextMilestone: number;
-  averageGrade: number | null;
-  lastTopicTitle: string;
   nextTopicTitle: string;
-  weeklyHours: number;
-  primaryPathTitle: string;
+  pathTitle: string;
+  phaseTitle: string;
+  nextStepHref: string;
+  upcomingDeadlineLabel: string;
+  topicsCompletedThisWeek: number;
+  weeklyTargetTopics: number;
 }) {
   const t = useTranslations("dashboard.banner");
-  const greeting = t("greeting", {
+  const greeting = t("greetingCompact", {
     name: userName?.split(" ")[0] || "Scholar",
   });
 
   return (
-    <section className="relative overflow-hidden rounded-[32px] border border-white/8 bg-[linear-gradient(180deg,rgba(12,12,12,0.92),rgba(9,11,14,0.92))] p-6 shadow-[0_24px_80px_-50px_rgba(0,0,0,0.95)] md:p-8">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.14),transparent_24%),radial-gradient(circle_at_80%_20%,rgba(56,189,248,0.12),transparent_22%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.08),transparent_18%)]" />
+    <section className="relative overflow-hidden rounded-[32px] border border-white/8 bg-[linear-gradient(180deg,rgba(10,11,13,0.96),rgba(8,10,12,0.92))] p-6 shadow-[0_28px_90px_-58px_rgba(0,0,0,0.95)] md:p-8">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.14),transparent_24%),radial-gradient(circle_at_78%_18%,rgba(56,189,248,0.1),transparent_22%)]" />
+      <div className="absolute inset-x-10 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(16,185,129,0.65),transparent)]" />
 
-      <div className="relative grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_360px] xl:items-stretch">
-        <div className="min-w-0">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/20 bg-[var(--color-primary-dim)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--color-primary)]">
-            <Sparkles size={14} />
-            <span>Noctra Academy · Dashboard</span>
-          </div>
+      <div className="relative">
+        <p className="text-sm font-medium tracking-[-0.01em] text-[var(--color-text-2)]">
+          {greeting}
+        </p>
 
-          <h1 className="max-w-3xl text-4xl font-black tracking-[-0.05em] text-white md:text-6xl">
-            {greeting}
-          </h1>
+        <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_240px]">
+          <article className="group relative overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] md:p-6">
+            <div className="absolute -right-16 top-0 h-40 w-40 rounded-full bg-[var(--color-primary)]/12 blur-3xl transition-opacity duration-500 group-hover:opacity-80" />
 
-          <p className="mt-4 max-w-2xl text-base leading-8 text-[var(--color-text-2)] md:text-lg">
-            {t("motivation", { path: primaryPathTitle.toLowerCase() })}
-          </p>
+            <div className="relative">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/18 bg-[var(--color-primary-dim)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--color-primary)]">
+                <Sparkles size={13} />
+                <span>{t("eyebrow")}</span>
+              </div>
 
-          <div className="mt-7 grid gap-3 md:grid-cols-3">
-            <div className="rounded-[24px] border border-white/8 bg-white/[0.04] p-4">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
-                {t("focusLabel")}
+              <p className="mt-5 text-[11px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
+                {t("cardLabel")}
               </p>
-              <p className="mt-2 text-sm font-semibold text-white">
+
+              <h1 className="mt-3 max-w-3xl text-2xl font-black tracking-[-0.045em] text-white md:text-[2.45rem] md:leading-[1.04]">
                 {nextTopicTitle}
-              </p>
-              <p className="mt-2 text-xs leading-6 text-[var(--color-text-2)]">
-                {t("focusHint")}
-              </p>
-            </div>
+              </h1>
 
-            <div className="rounded-[24px] border border-white/8 bg-white/[0.04] p-4">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
-                {t("lastTopicLabel")}
-              </p>
-              <p className="mt-2 text-sm font-semibold text-white">
-                {lastTopicTitle}
-              </p>
-              <p className="mt-2 text-xs leading-6 text-[var(--color-text-2)]">
-                {t("lastTopicHint")}
-              </p>
-            </div>
-
-            <div className="rounded-[24px] border border-white/8 bg-white/[0.04] p-4">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
-                {t("cadenceLabel")}
-              </p>
-              <p className="mt-2 text-sm font-semibold text-white">
-                {t("cadenceValue", { count: weeklyHours })}
-              </p>
-              <p className="mt-2 text-xs leading-6 text-[var(--color-text-2)]">
-                {t("cadenceHint")}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-[28px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.28em] text-[var(--color-text-3)]">
-                {t("scoreLabel")}
-              </p>
-              <div className="mt-3 flex items-end gap-2">
-                <span className="text-5xl font-black tracking-[-0.05em] text-white">
-                  {score.toLocaleString()}
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-[var(--color-text-2)]">
+                  {pathTitle}
                 </span>
-                <span className="pb-2 text-sm font-semibold text-[var(--color-primary)]">
-                  XP
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-[var(--color-text-2)]">
+                  {phaseTitle}
                 </span>
               </div>
-            </div>
 
-            <div className="rounded-[20px] border border-amber-400/20 bg-amber-400/10 px-3 py-2 text-right text-xs text-amber-100">
-              <p className="font-semibold">{t("levelBadge", { count: levelNumber })}</p>
-              <p className="mt-1 text-[11px] text-amber-200/80">{rankThemeLabel}</p>
-            </div>
-          </div>
-
-          <div className="mt-6 rounded-[24px] border border-white/8 bg-black/30 p-4">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-sm text-[var(--color-text-2)]">
-                <ArrowUpRight size={16} className="text-[var(--color-primary)]" />
-                <span>{t("nextMilestone")}</span>
+              <div className="mt-6">
+                <Link
+                  href={nextStepHref as any}
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[linear-gradient(135deg,var(--color-primary),#38bdf8)] px-5 py-3 text-sm font-semibold text-[#03120d] shadow-[0_20px_50px_-24px_rgba(16,185,129,0.85)] transition hover:translate-y-[-1px] hover:brightness-105">
+                  <span>{t("continueButton")}</span>
+                  <ArrowRight size={16} />
+                </Link>
               </div>
-              <span className="font-mono text-sm text-white">
-                {nextMilestone.toLocaleString()} XP
-              </span>
             </div>
+          </article>
 
-            <p className="mt-3 text-sm font-semibold text-white">{rankTitle}</p>
-
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/[0.05]">
-              <div
-                className="h-full rounded-full bg-[linear-gradient(90deg,var(--color-primary),#38bdf8)] shadow-[0_0_24px_rgba(16,185,129,0.45)]"
-                style={{ width: `${scoreProgress}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-[24px] border border-white/8 bg-black/25 p-4">
-              <div className="flex items-center gap-2 text-[var(--color-text-3)]">
-                <Trophy size={15} className="text-sky-300" />
-                <span className="text-[10px] uppercase tracking-[0.24em]">
-                  {t("averageLabel")}
+          <div className="grid gap-3">
+            <article className="rounded-[24px] border border-white/8 bg-black/20 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-amber-400/16 bg-amber-400/10 text-amber-200">
+                  <CalendarClock size={16} />
                 </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-[var(--color-text-3)]">
+                    {t("deadlineChip")}
+                  </p>
+                  <p className="mt-2 text-base font-semibold tracking-[-0.02em] text-white">
+                    {upcomingDeadlineLabel}
+                  </p>
+                  <p className="mt-1 text-xs leading-6 text-[var(--color-text-2)]">
+                    {t("deadlineHint", { phase: phaseTitle })}
+                  </p>
+                </div>
               </div>
-              <p className="mt-3 text-2xl font-bold text-white">
-                {averageGrade !== null ? `${averageGrade}%` : "--"}
-              </p>
-              <p className="mt-1 text-xs text-[var(--color-text-2)]">
-                {averageGrade !== null
-                  ? t("averageHint")
-                  : t("averageEmpty")}
-              </p>
-            </div>
+            </article>
 
-            <div className="rounded-[24px] border border-white/8 bg-black/25 p-4">
-              <div className="flex items-center gap-2 text-[var(--color-text-3)]">
-                <Flame size={15} className="text-amber-300" />
-                <span className="text-[10px] uppercase tracking-[0.24em]">
-                  {t("streakLabel")}
+            <article className="rounded-[24px] border border-white/8 bg-black/20 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/16 bg-emerald-400/10 text-emerald-200">
+                  <Target size={16} />
                 </span>
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-[var(--color-text-3)]">
+                    {t("weeklyGoalChip")}
+                  </p>
+                  <p className="mt-2 text-base font-semibold tracking-[-0.02em] text-white">
+                    {t("weeklyGoalValue", {
+                      completed: topicsCompletedThisWeek,
+                      target: weeklyTargetTopics,
+                    })}
+                  </p>
+                  <p className="mt-1 text-xs leading-6 text-[var(--color-text-2)]">
+                    {t("weeklyGoalHint")}
+                  </p>
+                </div>
               </div>
-              <p className="mt-3 text-2xl font-bold text-white">
-                {t("streakValue", { count: streakDays })}
-              </p>
-              <div className="mt-2 flex items-center gap-2 text-xs text-[var(--color-text-2)]">
-                <Clock3 size={13} className="text-[var(--color-primary)]" />
-                <span>{t("streakHint")}</span>
-              </div>
-            </div>
+            </article>
           </div>
         </div>
       </div>

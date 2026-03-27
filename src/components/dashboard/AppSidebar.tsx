@@ -93,7 +93,8 @@ export default function AppSidebar({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [hash, setHash] = useState("");
 
-  const sidebarW = collapsed ? COLLAPSED_W : EXPANDED_W;
+  const isDashboardRoute = pathname === "/dashboard";
+  const sidebarW = isDashboardRoute ? 0 : (collapsed ? COLLAPSED_W : EXPANDED_W);
   const progressPercent =
     totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
@@ -183,6 +184,8 @@ export default function AppSidebar({
     return pathname === basePath && hash === `#${anchor}`;
   };
 
+
+
   const initials = getInitials(userName);
   const levelLabel = experienceLevel
     ? t(`dashboard.banner.rank.${experienceLevel}`)
@@ -192,7 +195,7 @@ export default function AppSidebar({
     <div
       className="relative flex min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.06),transparent_18%),radial-gradient(circle_at_85%_10%,rgba(59,130,246,0.09),transparent_24%),linear-gradient(180deg,#050505_0%,#07090d_100%)]"
       style={{ ["--sidebar-width" as string]: `${sidebarW}px` }}>
-      {mobileOpen && (
+      {mobileOpen && !isDashboardRoute && (
         <button
           type="button"
           aria-label={t("dashboard.sidebar.mobile.close")}
@@ -201,8 +204,9 @@ export default function AppSidebar({
         />
       )}
 
-      <aside
-        className={[
+      {!isDashboardRoute && (
+        <aside
+          className={[
           "fixed z-50 flex flex-col bg-[linear-gradient(180deg,rgba(8,8,8,0.94)_0%,rgba(8,9,12,0.92)_100%)] backdrop-blur-2xl transition-transform duration-300",
           "inset-x-0 bottom-0 top-auto h-[min(82dvh,780px)] rounded-t-[32px] border-t border-white/10 md:inset-x-auto md:inset-y-0 md:left-0 md:top-0 md:h-auto md:w-[var(--sidebar-width)] md:rounded-none md:border-r md:border-t-0 md:border-white/6",
           mobileOpen ? "translate-y-0 md:translate-x-0" : "translate-y-full md:translate-y-0 md:translate-x-0",
@@ -427,9 +431,11 @@ export default function AppSidebar({
           )}
 
         </div>
-      </aside>
+        </aside>
+      )}
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/8 bg-[rgba(6,6,6,0.88)] px-3 pb-[calc(var(--safe-bottom)+0.75rem)] pt-3 backdrop-blur-2xl md:hidden">
+      {!isDashboardRoute && (
+        <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-white/8 bg-[rgba(6,6,6,0.88)] px-3 pb-[calc(var(--safe-bottom)+0.75rem)] pt-3 backdrop-blur-2xl md:hidden">
         <div className="grid grid-cols-5 gap-2">
           {mobilePrimaryLinks.map((item) => {
             const active = isLinkActive(item.href);
@@ -452,7 +458,8 @@ export default function AppSidebar({
             );
           })}
         </div>
-      </nav>
+        </nav>
+      )}
 
       <main className="min-w-0 flex-1 px-4 pb-[calc(7.5rem+var(--safe-bottom))] pt-[calc(var(--safe-top)+0.75rem)] md:[margin-left:var(--sidebar-width)] md:px-8 md:pb-16 md:pt-6 xl:px-10">
         <DashboardTopbar
@@ -467,6 +474,8 @@ export default function AppSidebar({
           score={score}
           pointsToNextLevel={pointsToNextLevel}
           onMenuToggle={() => setMobileOpen((current) => !current)}
+          isDashboard={isDashboardRoute}
+          navLinks={studyLinks}
         />
         {children}
       </main>
